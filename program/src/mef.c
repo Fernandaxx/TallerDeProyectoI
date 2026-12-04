@@ -103,20 +103,17 @@ void mefActualizar(void)
             break;
 
         case MEF_ESPERA:
-            if (rfidCambioDisco()) cambiarEstado(MEF_IDENTIFICANDO);
+            if (rfidCambioDisco())
+                cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
             break;
 
         case MEF_IDENTIFICANDO:
-            if (identificarDisco()){
-                if (ticksEnEstado>=25) cambiarEstado(MEF_REPRODUCIENDO); // da 50ms para que el reproductor ponga BUSY en bajo
-            } else {
-                cambiarEstado(MEF_NO_REGISTRADO);
-            }
+            if (ticksEnEstado>=25) cambiarEstado(MEF_REPRODUCIENDO); // da 50ms para que el reproductor ponga BUSY en bajo
             break;
 
         case MEF_REPRODUCIENDO:
             if (!rfidHayDisco()) cambiarEstado(MEF_ESPERA);
-            else if (reproductorFinPista()) cambiarEstado(MEF_FIN_PISTA);
+            //else if (reproductorFinPista()) cambiarEstado(MEF_FIN_PISTA);
             break;
 
         case MEF_FIN_PISTA:

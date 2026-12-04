@@ -12,9 +12,11 @@ void efectosInit() {
 void efectosEncender(uint8_t r, uint8_t g, uint8_t b) {
     motorEncender(MOTOR_CW);
     neopixelMostrar(r, g, b);
+    encendidos = 1;
 }
 
 void efectosApagar() {
+    encendidos = 0;
     motorApagar();
     neopixelMostrar(0, 0, 0);
 }

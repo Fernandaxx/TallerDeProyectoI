@@ -3,8 +3,8 @@
 
 #include "main.h"
 
-#define MOTOR_IN1 GPIO5
-#define MOTOR_IN2 GPIO6
+#define MOTOR_IN1 GPIO3
+#define MOTOR_IN2 GPIO5
 #define MOTOR_IN3 GPIO7
 #define MOTOR_IN4 GPIO8
 

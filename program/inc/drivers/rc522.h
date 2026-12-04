@@ -4,8 +4,8 @@
 #include "main.h"
 
 #define RC522_SPI     SPI0
-#define RC522_CS_PIN  GPIO0
-#define RC522_RST_PIN GPIO1
+#define RC522_CS_PIN  GPIO2
+#define RC522_RST_PIN GPIO0
 
 /* ---- Registros ---- */
 #define CommandReg      0x01

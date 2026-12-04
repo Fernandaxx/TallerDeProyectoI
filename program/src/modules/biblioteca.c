@@ -1,5 +1,4 @@
 #include "modules/biblioteca.h"
-#include "drivers/eeprom.h"
 
 #define FORZAR_CARGA 0 // Borra la tabla y la vuelve a cargar
 
@@ -25,7 +24,7 @@ static void bibliotecaBorrar(void){ // Deja los MAX_TAGS registros en 0xFF (vaci
     }
 }
 
-static void bibliotecaInit(void){
+void bibliotecaInit(void){
     uint8_t primero = 0xFF;
 
     eepromLeer(dirTag(0) , &primero , 1);
@@ -39,7 +38,7 @@ static void bibliotecaInit(void){
 }
 
 // Devuelve el indice o -1. Corta en el primer registro vacio.
-static int16_t bibliotecaBuscar(const uint8_t *uid , uint8_t size , tag_t *disco){
+int16_t bibliotecaBuscar(const uint8_t *uid , uint8_t size , tag_t *disco){
     uint8_t uidPad[UID_LEN] = {0};
     uint8_t uidLeido[UID_LEN];
 
