@@ -4,6 +4,7 @@
 #include "modules/efectos.h"
 #include "modules/biblioteca.h"
 #include "modules/rfid.h"
+#include "modules/botones.h"
 
 #define MS_A_TICKS(ms)          ((ms) / MEF_TICK_MS)
 
@@ -43,6 +44,7 @@ void cambiarEstado(state_t estado)
         reproductorInit();
         rfidInit();
         efectosInit();
+        botonesInit(); 
 
         reproductorDetener();
         efectosApagar();
@@ -99,12 +101,13 @@ void mefActualizar(void)
 
     switch (state) {
         case MEF_INICIO:
-            if (ticksEnEstado>=250) cambiarEstado(MEF_ESPERA);
+            if (ticksEnEstado>=100) cambiarEstado(MEF_ESPERA);
             break;
 
         case MEF_ESPERA:
             if (rfidCambioDisco())
                 cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
+            else if (botonSePulso(BOTON_CONFIG)) cambiarEstado(MEF_CONFIGURACION);
             break;
 
         case MEF_IDENTIFICANDO:
@@ -124,9 +127,11 @@ void mefActualizar(void)
         case MEF_NO_REGISTRADO:
             if (!rfidHayDisco()) cambiarEstado(MEF_ESPERA);
             else if (rfidCambioDisco()) cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
+            else if (botonSePulso(BOTON_CONFIG)) cambiarEstado(MEF_CONFIGURACION);
             break;
 
         case MEF_CONFIGURACION:
+            if (ticksEnEstado>=250) cambiarEstado(MEF_INICIO);
             break;
 
         case MEF_ERROR:
