@@ -37,10 +37,12 @@ int main(void)
     uartConfig(UART_232, 9600);     // para el reproductor
     i2cInit(I2C0, 100000);          // para la pantalla y la memoria
     spiConfig(SPI0);                // para el lector RFID
-    
+    adcConfig(ADC_ENABLE);
+
     bibliotecaInit();
 
     mefInit();
+    volumenInit();
 
     tickCallbackSet(tickHook, NULL);
     while (1) {
@@ -53,7 +55,7 @@ int main(void)
             }
             if (++contVolumen >= VOLUMEN_PERIODO) {
                 contVolumen = 0;
-                //tareaVolumen();
+                tareaVolumen();
             }
  
             botonesActualizar();

@@ -7,6 +7,7 @@
 
 void reproductorInit(void);
 void reproductorPista(uint8_t pista);
+void reproductorVolumen(uint8_t volumen);
 //void reproductorSiguiente(void);
 //void reproductorAnterior(void);
 void reproductorPausaContinuar(void);

@@ -1,0 +1,86 @@
+#include "modules/volumen.h"
+
+/* Límites reales medidos en el fader (con margen) para asegurar 0 y 30 clavados */
+#define ADC_MIN_REAL        15U
+#define ADC_MAX_REAL        1000U
+
+/* Cantidad de muestras para promediar (4 x 60 ms = 240 ms de ventana) */
+#define N_MUESTRAS          4U
+
+/* Banda muerta en cuentas de ADC (~1 paso de 31 niveles es ~32 cuentas) */
+#define HISTERESIS_ADC      16U
+
+static uint16_t muestras[N_MUESTRAS];
+static uint8_t  idxMuestra = 0;
+static uint8_t  volumenActual = 20;     // Coincide con mp3Init()
+static uint16_t ultimoAdcAplicado = 0;
+static bool_t   cambioPendiente = FALSE;
+
+static uint8_t adcAVolumen(uint16_t adc)
+{
+    if (adc <= ADC_MIN_REAL) {
+        return 0;
+    }
+    if (adc >= ADC_MAX_REAL) {
+        return VOLUMEN_MAX;
+    }
+    return (uint8_t)(((uint32_t)(adc - ADC_MIN_REAL) * VOLUMEN_MAX) / (ADC_MAX_REAL - ADC_MIN_REAL));
+}
+
+void volumenInit(void)
+{
+    uint16_t inicial = adcRead(VOLUMEN_ADC_CH);
+    uint8_t i;
+
+    for (i = 0; i < N_MUESTRAS; i++) {
+        muestras[i] = inicial;
+    }
+
+    ultimoAdcAplicado = inicial;
+    volumenActual = adcAVolumen(inicial);
+    cambioPendiente = TRUE;     // Fuerza sincronizar el volumen inicial con el fader
+}
+
+void tareaVolumen(void)
+{
+    uint32_t suma = 0;
+    uint16_t promedio;
+    uint16_t diff;
+    uint8_t nuevoVol;
+    uint8_t i;
+
+    muestras[idxMuestra] = adcRead(VOLUMEN_ADC_CH);
+    idxMuestra = (idxMuestra + 1U) % N_MUESTRAS;
+
+    for (i = 0; i < N_MUESTRAS; i++) {
+        suma += muestras[i];
+    }
+    promedio = (uint16_t)(suma / N_MUESTRAS);
+
+    diff = (promedio > ultimoAdcAplicado)
+         ? (promedio - ultimoAdcAplicado)
+         : (ultimoAdcAplicado - promedio);
+
+    if (diff >= HISTERESIS_ADC) {
+        nuevoVol = adcAVolumen(promedio);
+        if (nuevoVol != volumenActual) {
+            volumenActual = nuevoVol;
+            ultimoAdcAplicado = promedio;
+            cambioPendiente = TRUE;
+        }
+    }
+}
+
+uint8_t volumenObtener(void)
+{
+    return volumenActual;
+}
+
+bool_t volumenCambio(void)
+{
+    if (cambioPendiente) {
+        cambioPendiente = FALSE;
+        return TRUE;
+    }
+    return FALSE;
+}

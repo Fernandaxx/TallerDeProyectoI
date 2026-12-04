@@ -16,6 +16,10 @@ void reproductorPista(uint8_t pista){
     busy = 1;
 }
 
+void reproductorVolumen(uint8_t volumen){
+    mp3Volumen(volumen);
+}
+
 void reproductorDetener(void){
     mp3Detener();
     pausado = 0;
