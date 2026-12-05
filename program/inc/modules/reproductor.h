@@ -3,7 +3,7 @@
 
 #include "drivers/dfplayer.h"
 
-#define BUSY_PIN        GPIO2
+#define BUSY_PIN        GPIO1
 
 void reproductorInit(void);
 void reproductorPista(uint8_t pista);

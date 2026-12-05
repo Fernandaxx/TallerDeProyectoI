@@ -2,11 +2,12 @@
 #include "mef.h"
 
 #include "modules/display.h"
+#include "modules/reproductor.h"
 #include "modules/efectos.h"
-#include "modules/rfid.h"
-#include "modules/volumen.h"
 #include "modules/biblioteca.h"
+#include "modules/rfid.h"
 #include "modules/botones.h"
+#include "modules/volumen.h"
 
 #define RFID_PERIODO      10  // 10 x 20 ms = 200 ms
 #define VOLUMEN_PERIODO   3   // 3 x 20 ms =  60 ms
@@ -40,9 +41,14 @@ int main(void)
     adcConfig(ADC_ENABLE);
 
     bibliotecaInit();
-
-    mefInit();
+    
     volumenInit();
+    reproductorInit();
+    rfidInit();
+    efectosInit();
+    botonesInit(); 
+    
+    mefInit();
 
     tickCallbackSet(tickHook, NULL);
     while (1) {

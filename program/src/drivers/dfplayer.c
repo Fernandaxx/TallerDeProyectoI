@@ -38,7 +38,7 @@ void mp3Init(void){
 
 void mp3Reproducir(uint16_t pista){
     //mp3EnviarComando(0x03 , pista);
-    mp3EnviarComando(0x0F , ((uint16_t) 1 << 8) | pista);
+    mp3EnviarComando(0x0F , ((uint16_t) 2 << 8) | pista);
 }
 
 void mp3Detener(void){

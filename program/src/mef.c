@@ -5,6 +5,7 @@
 #include "modules/biblioteca.h"
 #include "modules/rfid.h"
 #include "modules/botones.h"
+#include "modules/volumen.h"
 
 #define MS_A_TICKS(ms)          ((ms) / MEF_TICK_MS)
 
@@ -40,11 +41,6 @@ void cambiarEstado(state_t estado)
     case MEF_INICIO:
         displayInit();
         uiMostrar(UI_INICIO);
-
-        reproductorInit();
-        rfidInit();
-        efectosInit();
-        botonesInit(); 
 
         reproductorDetener();
         efectosApagar();
@@ -111,12 +107,13 @@ void mefActualizar(void)
             break;
 
         case MEF_IDENTIFICANDO:
-            if (ticksEnEstado>=25) cambiarEstado(MEF_REPRODUCIENDO); // da 50ms para que el reproductor ponga BUSY en bajo
+            if (ticksEnEstado>=25) cambiarEstado(MEF_REPRODUCIENDO); // da 100ms para que el reproductor ponga BUSY en bajo
             break;
 
         case MEF_REPRODUCIENDO:
+            if (volumenCambio()) reproductorVolumen(volumenObtener());
             if (!rfidHayDisco()) cambiarEstado(MEF_ESPERA);
-            //else if (reproductorFinPista()) cambiarEstado(MEF_FIN_PISTA);
+            else if (reproductorFinPista()) cambiarEstado(MEF_FIN_PISTA);
             break;
 
         case MEF_FIN_PISTA:
