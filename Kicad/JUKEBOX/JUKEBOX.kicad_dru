@@ -17,3 +17,20 @@
 (rule "Separacion de pistas a cualquier objeto: minimo 0,7 mm (ideal 1 mm)"
 	(condition "A.Type == 'track'")
 	(constraint clearance (min 0.7mm)))
+
+# Plano de masa: 1 mm de pistas y pads de otras redes.
+(rule "Plano de masa: 1 mm de pistas y pads"
+	(condition "A.Type == 'Zone' || B.Type == 'Zone'")
+	(constraint clearance (min 1mm)))
+
+# Excepcion: dentro de las areas de regla PLANO_07 el plano se acerca a 0,7 mm,
+# para poder llegar a pads de masa encerrados entre pistas.
+(rule "Plano de masa: excepcion 0,7 mm (areas PLANO_07)"
+	(condition "(A.Type == 'Zone' && B.intersectsArea('PLANO_07')) || (B.Type == 'Zone' && A.intersectsArea('PLANO_07'))")
+	(constraint clearance (min 0.7mm)))
+
+# Sin sobrantes de plano junto a U2-7 y J3-1 (areas SIN_PLANO).
+# Esos dos pads quedan unidos al plano con un solo radio del alivio termico.
+(rule "Un radio de alivio en U2-7 y J3-1"
+	(condition "A.Type == 'Pad' && ((A.memberOfFootprint('U2') && A.Pad_Number == '7') || (A.memberOfFootprint('J3') && A.Pad_Number == '1'))")
+	(constraint min_resolved_spokes 1))

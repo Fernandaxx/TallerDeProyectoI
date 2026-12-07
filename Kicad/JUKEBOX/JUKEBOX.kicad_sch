@@ -10035,8 +10035,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 175.26 21.59 180)
+		(lib_id "Device:C_Polarized")
+		(at 175.26 21.59 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -10054,7 +10054,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "10 µF"
@@ -10065,10 +10065,10 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Footprint" "jukebox:C_Disc_D4.7_P5.00"
+		(property "Footprint" "jukebox:CP_D5_P5.00"
 			(at 174.295 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -10090,7 +10090,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Polarized capacitor"
 			(at 175.26 21.59 0)
 			(hide yes)
 			(show_name no)
@@ -12505,7 +12505,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "jukebox:PinHeader_1x03"
+		(property "Footprint" "jukebox:Cable_1x03_P5.08"
 			(at 264.16 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -14349,6 +14349,278 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "afea9f8e-e8ec-408a-b544-6318ebe99fcf")
+	)
+	(wire
+		(pts
+			(xy 101.6 12.7) (xy 104.14 12.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9b3a216-fc32-4380-ba1c-e93f79ed4dc5")
+	)
+	(wire
+		(pts
+			(xy 101.6 20.32) (xy 104.14 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "900dec5f-c675-4f17-bcfe-aff84f374f1c")
+	)
+	(no_connect
+		(at 104.14 15.24)
+		(uuid "8572aafb-a0c5-445b-8006-d0ef48ba3704")
+	)
+	(no_connect
+		(at 104.14 17.78)
+		(uuid "3049c5ec-4615-4f21-9118-6cec6c513e17")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 109.22 15.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "67b54c69-503f-46c7-9a4f-b3ed6ff9542c")
+		(property "Reference" "J13"
+			(at 111.76 15.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "USB-C"
+			(at 111.76 17.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "jukebox:PinHeader_1x04"
+			(at 109.22 15.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 15.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 109.22 15.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f91e52a6-3d48-4a11-a6d2-c2583e23eacf")
+		)
+		(pin "2"
+			(uuid "10602347-fce6-4ab6-918f-1a4437a1609e")
+		)
+		(pin "3"
+			(uuid "e2b4a6f3-445e-4c18-849c-705ed0ffee39")
+		)
+		(pin "4"
+			(uuid "9b1f08ef-7c22-497f-bd89-ef59e50d2531")
+		)
+		(instances
+			(project "JUKEBOX"
+				(path "/887a2beb-d01a-45fb-9d93-fa11624491ec"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 101.6 12.7 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "46045cd5-7938-4cd7-a8e2-bcb3ce840d99")
+		(property "Reference" "#PWR039"
+			(at 101.6 16.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 95.885 12.7 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 12.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 12.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 101.6 12.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b50a60d-e089-485d-b911-52ffefb91d47")
+		)
+		(instances
+			(project "JUKEBOX"
+				(path "/887a2beb-d01a-45fb-9d93-fa11624491ec"
+					(reference "#PWR039")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 101.6 20.32 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6060f77f-128f-4e37-ad3d-24769c427e05")
+		(property "Reference" "#PWR040"
+			(at 101.6 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 95.885 20.32 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 101.6 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e584a896-43a0-4b0e-8ae5-cf94d88ffb65")
+		)
+		(instances
+			(project "JUKEBOX"
+				(path "/887a2beb-d01a-45fb-9d93-fa11624491ec"
+					(reference "#PWR040")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"
