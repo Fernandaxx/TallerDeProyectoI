@@ -115,8 +115,9 @@ Un registro vacío se reconoce porque su primer byte vale `0xFF`, esta marca per
 
 La búsqueda es lineal, lo cual resulta adecuado para la cantidad de discos prevista, y la lectura de cada UID es una transacción I2C breve. La máquina de estados invoca la búsqueda al detectar un cambio de disco.
 
-//==== Volumen
+==== Volumen
 
+Este servicio lee la posición del potenciómetro deslizante con el ADC de la EDU-CIAA (ver @sec:interfaces) y la traduce a un nivel de volumen de 0 a 30, que es el rango del DFPlayer. Como el fader no requiere un driver propio, accede directamente al ADC de la sAPI. En el diseño, la tarea se ejecuta cada 60 ms (ver @tab:tareas): promedia varias muestras para reducir el ruido y envía un nuevo nivel al reproductor solo cuando cambia. Su implementación está pendiente y figura en el cronograma.
 
 ==== Efectos
 

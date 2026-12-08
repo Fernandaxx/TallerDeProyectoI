@@ -122,7 +122,7 @@ En la @tab-tareas se presenta la divisi처n de tareas del grupo, actualizada seg�
     [
       Reproducci처n de audio e identificaci처n RFID:
       - Programaci처n del reproductor de audio.
-      - Programaci처n del amplificador.
+      - Ruido del amplificador.
       - Programaci처n del lector RFID.
     ],
     [24 h],
