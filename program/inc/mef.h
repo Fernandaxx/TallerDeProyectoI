@@ -2,6 +2,7 @@
 #define MEF_H_
 
 #include "main.h"
+#include "modules/configuracion.h"
 
 #define MEF_TICK_MS 20 // 20 ms 
 

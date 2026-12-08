@@ -7,7 +7,7 @@
 #include "modules/botones.h"
 #include "modules/volumen.h"
 
-#define MS_A_TICKS(ms)          ((ms) / MEF_TICK_MS)
+#define MS_A_TICKS(ms) ((ms) / MEF_TICK_MS)
 
 state_t state;
 static uint16_t ticksEnEstado;
@@ -19,6 +19,29 @@ static bool_t identificarDisco(void)
     rfidUid_t uid;
     rfidObtenerUID(&uid);
     return bibliotecaBuscar(uid.bytes, uid.size, &tagActual) >= 0;
+}
+
+static bool_t guardarConfiguracion(void)
+{
+    const config_t *c = configObtener();
+    rfidUid_t uid;
+    tag_t nuevo;
+
+    rfidObtenerUID(&uid);
+    if (uid.size > UID_LEN)
+        return FALSE;
+
+    memset(&nuevo, 0, sizeof(nuevo));
+    memcpy(nuevo.uid, uid.bytes, uid.size); // UID de 4 bytes queda relleno con ceros
+    nuevo.pista = c->pista;
+    nuevo.r = c->r;
+    nuevo.g = c->g;
+    nuevo.b = c->b;
+    nuevo.efecto = c->efecto;
+    snprintf(nuevo.cancion, CANCION_LEN, "Pista %d", c->pista);
+    strncpy(nuevo.artista, "Desconocido", ARTISTA_LEN - 1);
+
+    return bibliotecaGuardar(&nuevo);
 }
 
 int mefEstado(void)
@@ -36,7 +59,8 @@ void cambiarEstado(state_t estado)
     state = estado;
     ticksEnEstado = 0;
 
-    switch (estado) {
+    switch (estado)
+    {
 
     case MEF_INICIO:
         displayInit();
@@ -60,7 +84,7 @@ void cambiarEstado(state_t estado)
     case MEF_REPRODUCIENDO:
         uiActualizarTextos(tagActual.artista, tagActual.cancion);
         uiMostrar(UI_REPRODUCIENDO);
-        efectosEncender(tagActual.r >> 4, tagActual.g >> 4, tagActual.b >> 4);
+        efectosEncender((efecto_t)tagActual.efecto, tagActual.r, tagActual.g, tagActual.b);
         break;
 
     case MEF_FIN_PISTA:
@@ -76,9 +100,12 @@ void cambiarEstado(state_t estado)
         break;
 
     case MEF_CONFIGURACION:
-        uiMostrar(UI_CONFIG);
         reproductorDetener();
         efectosApagar();
+        {
+            static const config_t porDefecto = {.pista = 1, .r = 255, .g = 255, .b = 255, .efecto = EFECTO_STATIC};
+            configIniciar(&porDefecto);
+        }
         break;
 
     case MEF_ERROR:
@@ -91,48 +118,69 @@ void cambiarEstado(state_t estado)
 
 void mefActualizar(void)
 {
-    if (ticksEnEstado < 0xFFFF) {
+    if (ticksEnEstado < 0xFFFF)
+    {
         ticksEnEstado++;
     }
 
-    switch (state) {
-        case MEF_INICIO:
-            if (ticksEnEstado>=100) cambiarEstado(MEF_ESPERA);
-            break;
+    switch (state)
+    {
+    case MEF_INICIO:
+        if (ticksEnEstado >= 100)
+            cambiarEstado(MEF_ESPERA);
+        break;
 
-        case MEF_ESPERA:
-            if (rfidCambioDisco())
-                cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
-            else if (botonSePulso(BOTON_CONFIG)) cambiarEstado(MEF_CONFIGURACION);
-            break;
+    case MEF_ESPERA:
+        if (rfidCambioDisco())
+            cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
+        break;
 
-        case MEF_IDENTIFICANDO:
-            if (ticksEnEstado>=25) cambiarEstado(MEF_REPRODUCIENDO); // da 100ms para que el reproductor ponga BUSY en bajo
-            break;
+    case MEF_IDENTIFICANDO:
+        if (ticksEnEstado >= 25)    // da 50ms para que el reproductor ponga BUSY en bajo
+            cambiarEstado(MEF_REPRODUCIENDO); 
+        break;
 
-        case MEF_REPRODUCIENDO:
-            if (volumenCambio()) reproductorVolumen(volumenObtener());
-            if (!rfidHayDisco()) cambiarEstado(MEF_ESPERA);
-            else if (reproductorFinPista()) cambiarEstado(MEF_FIN_PISTA);
-            break;
+    case MEF_REPRODUCIENDO:
+        if (volumenCambio())
+            reproductorVolumen(volumenObtener());
+        if (!rfidHayDisco())
+            cambiarEstado(MEF_ESPERA);
+        else if (reproductorFinPista())
+            cambiarEstado(MEF_FIN_PISTA);
+        break;
 
-        case MEF_FIN_PISTA:
-            if (rfidCambioDisco()) cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
-            else if (ticksEnEstado>=250) cambiarEstado(MEF_ESPERA);
-            break;
+    case MEF_FIN_PISTA:
+        if (!rfidHayDisco())
+            cambiarEstado(MEF_ESPERA);
+        else if (rfidCambioDisco())
+            cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
+        break;
 
-        case MEF_NO_REGISTRADO:
-            if (!rfidHayDisco()) cambiarEstado(MEF_ESPERA);
-            else if (rfidCambioDisco()) cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
-            else if (botonSePulso(BOTON_CONFIG)) cambiarEstado(MEF_CONFIGURACION);
-            break;
+    case MEF_NO_REGISTRADO:
+        if (!rfidHayDisco())
+            cambiarEstado(MEF_ESPERA);
+        else if (rfidCambioDisco())
+            cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
+        else if (botonSePulso(BOTON_CONFIG))
+            cambiarEstado(MEF_CONFIGURACION);
+        break;
 
-        case MEF_CONFIGURACION:
-            if (ticksEnEstado>=250) cambiarEstado(MEF_INICIO);
+    case MEF_CONFIGURACION:
+        switch (configActualizar())
+        {
+        case CONFIG_CANCELADA:
+            cambiarEstado(MEF_ESPERA);
             break;
-
-        case MEF_ERROR:
-            if (ticksEnEstado>=250) cambiarEstado(MEF_INICIO);
+        case CONFIG_CONFIRMADA:
+            if (!guardarConfiguracion()) cambiarEstado(MEF_ERROR);
+            else cambiarEstado((rfidHayDisco() && identificarDisco()) ? MEF_IDENTIFICANDO : MEF_ESPERA);
             break;
         }
+        break;
+
+    case MEF_ERROR:
+        if (ticksEnEstado >= 250)
+            cambiarEstado(MEF_INICIO);
+        break;
+    }
 }

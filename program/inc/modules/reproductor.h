@@ -6,6 +6,7 @@
 #define BUSY_PIN        GPIO1
 
 void reproductorInit(void);
+uint8_t reproductorCantidadPistas(void);
 void reproductorPista(uint8_t pista);
 void reproductorVolumen(uint8_t volumen);
 //void reproductorSiguiente(void);

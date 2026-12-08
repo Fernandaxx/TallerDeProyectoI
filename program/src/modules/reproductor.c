@@ -10,6 +10,11 @@ void reproductorInit(void){
     busy = 0;
 }
 
+uint8_t reproductorCantidadPistas(void)
+{
+    return mp3CantidadPistas();
+}
+
 void reproductorPista(uint8_t pista){
     mp3Reproducir(pista);
     pausado = 0;

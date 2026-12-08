@@ -66,7 +66,8 @@ int main(void)
  
             botonesActualizar();
             mefActualizar();
-
+            
+            tareaEfectos();
             tareaPantalla();
         }
     }

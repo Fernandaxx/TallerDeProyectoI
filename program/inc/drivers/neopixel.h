@@ -10,7 +10,10 @@
 
 #define CANT_NEOPIXEL 22          
 
+typedef struct { uint8_t r, g, b; } neoColor_t;
+
 void neopixelInit(void);
 void neopixelMostrar(uint8_t r, uint8_t g, uint8_t b);
+void neopixelMostrarArreglo(const neoColor_t *px);
 
 #endif

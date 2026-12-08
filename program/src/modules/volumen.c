@@ -15,6 +15,7 @@ static uint8_t  idxMuestra = 0;
 static uint8_t  volumenActual = 20;     // Coincide con mp3Init()
 static uint16_t ultimoAdcAplicado = 0;
 static bool_t   cambioPendiente = FALSE;
+static uint16_t promedioActual = 0;     // ultima posicion filtrada del fader (0-1023)
 
 static uint8_t adcAVolumen(uint16_t adc)
 {
@@ -30,6 +31,7 @@ static uint8_t adcAVolumen(uint16_t adc)
 void volumenInit(void)
 {
     uint16_t inicial = adcRead(VOLUMEN_ADC_CH);
+    promedioActual = inicial;
     uint8_t i;
 
     for (i = 0; i < N_MUESTRAS; i++) {
@@ -56,6 +58,7 @@ void tareaVolumen(void)
         suma += muestras[i];
     }
     promedio = (uint16_t)(suma / N_MUESTRAS);
+    promedioActual = promedio;
 
     diff = (promedio > ultimoAdcAplicado)
          ? (promedio - ultimoAdcAplicado)
@@ -74,6 +77,21 @@ void tareaVolumen(void)
 uint8_t volumenObtener(void)
 {
     return volumenActual;
+}
+
+uint16_t volumenCrudo(void)
+{
+    return promedioActual;
+}
+
+// Mapea la posicion del fader a 0..cant-1 (mismos limites que adcAVolumen)
+uint16_t volumenEscalar(uint16_t cant)
+{
+    uint32_t adc = promedioActual;
+
+    if (cant < 2U || adc <= ADC_MIN_REAL) return 0;
+    if (adc >= ADC_MAX_REAL) return cant - 1U;
+    return (uint16_t)(((adc - ADC_MIN_REAL) * cant) / (ADC_MAX_REAL - ADC_MIN_REAL + 1U));
 }
 
 bool_t volumenCambio(void)

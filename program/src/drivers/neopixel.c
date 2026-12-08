@@ -71,3 +71,18 @@ void neopixelMostrar(uint8_t r, uint8_t g, uint8_t b) {
     t0 = DWT->CYCCNT;
     wait_until(t0, cyc_latch); // latch > 50 us
 }
+
+void neopixelMostrarArreglo(const neoColor_t *px) {
+    uint32_t t0;
+    uint16_t i;
+
+    __disable_irq();
+    for (i = 0; i < CANT_NEOPIXEL; i++) {
+        send_color(px[i].r, px[i].g, px[i].b);
+    }
+    NEO_LINEA_BAJA();
+    __enable_irq();
+
+    t0 = DWT->CYCCNT;
+    wait_until(t0, cyc_latch);
+}

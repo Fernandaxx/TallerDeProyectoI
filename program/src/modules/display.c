@@ -57,9 +57,14 @@ static bool_t       frameEnCurso = FALSE;
 static uint16_t     angle        = 0;
 static uint8_t animFrame = 0;
 
+// config
+static uiCfg_t cfgMostrado;
+static uiCfg_t cfgPendiente;
+static bool_t  hayPendiente = FALSE;
+
 // Datos que tenemos que sacar del disco
-static char titulo [28] = "";
-static char artista[20] = "";
+static char titulo [33] = "";
+static char artista[21] = "";
 
 /* ------------------------------- DISCO (cambiar por animación) ------------------------------- */
 
@@ -156,18 +161,105 @@ static void drawUnknownDiscScreen(void)
   u8g2_DrawUTF8(&u8g2, 8, 60, "Disco desconocido");
 }
 
-static void drawConfigScreen(void)
-{
-    u8g2_SetFont(&u8g2, u8g2_font_5x8_tf);
-    u8g2_DrawStr(&u8g2, 5, 12, "(futura pantalla de configuración)");
-}
-
 static void drawErrorScreen(void)
 {
     u8g2_DrawXBMP(&u8g2, 48, 6, 32, 32, animation_wrench_32_32_14f_frames[animFrame]);
 
     u8g2_SetFont(&u8g2, u8g2_font_t0_14_tf);
     u8g2_DrawUTF8(&u8g2, 8, 60, "Ocurrió un error");
+}
+
+/* ------------------------------- CONFIGURACION ------------------------------- */
+static void drawFlechaArriba(uint8_t cx, uint8_t y)
+{
+    u8g2_DrawTriangle(&u8g2, cx, y, cx - 4, y + 5, cx + 4, y + 5);
+}
+
+static void drawFlechaAbajo(uint8_t cx, uint8_t y)
+{
+    u8g2_DrawTriangle(&u8g2, cx - 4, y, cx + 4, y, cx, y + 5);
+}
+
+static void drawConfigCabecera(const char *titulo)
+{
+    char et[8];
+
+    u8g2_SetFont(&u8g2, u8g2_font_t0_14_tr);
+    u8g2_DrawStr(&u8g2, 2, 12, titulo);
+
+    snprintf(et, sizeof(et), "%d/%d", cfgMostrado.etapa, UI_CONFIG_ETAPAS);
+    u8g2_SetFont(&u8g2, u8g2_font_5x8_tr);
+    u8g2_DrawStr(&u8g2, DISPLAY_WIDTH - u8g2_GetStrWidth(&u8g2, et) - 2, 8, et);
+}
+
+// Valor grande centrado (con un sufijo chico opcional) entre dos flechas
+static void drawSelector(const uint8_t *fuente, const char *valor, const char *sufijo)
+{
+    uint16_t wVal, wSuf = 0, ancho;
+    uint8_t x;
+
+    u8g2_SetFont(&u8g2, fuente);
+    wVal = u8g2_GetStrWidth(&u8g2, valor);
+
+    u8g2_SetFont(&u8g2, u8g2_font_5x8_tr);
+    if (sufijo != NULL) wSuf = u8g2_GetStrWidth(&u8g2, sufijo) + 4;
+
+    ancho = wVal + wSuf;
+    x = (ancho >= DISPLAY_WIDTH) ? 0 : (DISPLAY_WIDTH - ancho) / 2;
+
+    drawFlechaArriba(64, 17);
+
+    u8g2_SetFont(&u8g2, fuente);
+    u8g2_DrawStr(&u8g2, x, 46, valor);
+    if (sufijo != NULL) {
+        u8g2_SetFont(&u8g2, u8g2_font_5x8_tr);
+        u8g2_DrawStr(&u8g2, x + wVal + 4, 46, sufijo);
+    }
+
+    drawFlechaAbajo(64, 56);
+}
+
+static void drawConfigPista(void)
+{
+    char num[4], tot[8];
+
+    snprintf(num, sizeof(num), "%d", cfgMostrado.pista);
+    snprintf(tot, sizeof(tot), "de %d", cfgMostrado.totalPistas);
+
+    drawConfigCabecera("CANCION");
+    drawSelector(u8g2_font_t0_22_tr, num, tot);
+}
+
+static void drawConfigColor(void)
+{
+    static const uint8_t cx[3] = { 24, 64, 104 };
+    static const char *const letra[3] = { "R", "G", "B" };
+    const uint8_t valor[3] = { cfgMostrado.r, cfgMostrado.g, cfgMostrado.b };
+    char num[4];
+
+    drawConfigCabecera("COLOR");
+    u8g2_SetFont(&u8g2, u8g2_font_t0_14_tr);
+
+    for (uint8_t i = 0; i < 3; i++) {
+        snprintf(num, sizeof(num), "%d", valor[i]);
+
+        u8g2_DrawStr(&u8g2, cx[i] - u8g2_GetStrWidth(&u8g2, letra[i]) / 2, 28, letra[i]);
+        drawFlechaArriba(cx[i], 31);
+        u8g2_DrawStr(&u8g2, cx[i] - u8g2_GetStrWidth(&u8g2, num) / 2, 50, num);
+        drawFlechaAbajo(cx[i], 53);
+
+        if (i == cfgMostrado.campo) {                       // marca el campo activo
+            u8g2_DrawRFrame(&u8g2, cx[i] - 19, 15, 38, 46, 3);
+        }
+    }
+}
+
+static void drawConfigEfecto(void)
+{
+    drawConfigCabecera("EFECTO");
+    drawSelector(u8g2_font_t0_14_tr,
+                 (cfgMostrado.nombreEfecto != NULL) ? cfgMostrado.nombreEfecto : "",
+                 NULL);
 }
 
 /* ------------------------------- FUNCIONES PRIVADAS ------------------------------- */
@@ -179,7 +271,9 @@ static void dibujarPantalla(void)
     case UI_REPRODUCIENDO: drawPlayingScreen();     break;
     case UI_FIN_PISTA:     drawTrackEndScreen();    break;
     case UI_NO_REGISTRADO: drawUnknownDiscScreen(); break;
-    case UI_CONFIG:        drawConfigScreen();      break;
+    case UI_CONFIG_PISTA:  drawConfigPista();  break;
+    case UI_CONFIG_COLOR:  drawConfigColor();  break;
+    case UI_CONFIG_EFECTO: drawConfigEfecto(); break;
     case UI_ERROR:         drawErrorScreen();       break;
     }
 }
@@ -229,7 +323,19 @@ void uiActualizarTextos(const char *a , const char *c)
     titulo[28] = '\0';
 }
 
+void uiConfigDatos(const uiCfg_t *datos)
+{
+    cfgPendiente = *datos;
+    hayPendiente = TRUE;
+}
+
 void tareaPantalla(void) {
+    if (hayPendiente) {
+        cfgMostrado  = cfgPendiente;
+        hayPendiente = FALSE;
+        sucia        = TRUE;
+    }
+
     if (!frameEnCurso) {
         if (pantallaAnimada()) {
             avanzarAnimacion();
