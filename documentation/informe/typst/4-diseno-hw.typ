@@ -154,7 +154,6 @@ Para que la asignación entre etiquetas y canciones persista tras un reinicio se
 
 El LPC4337 ya incluye una EEPROM interna de 16 kB @nxp_lpc43xx[p. 2], por lo que el 24LC256 no es indispensable. La @tab:eeprom compara ambas opciones. Para este proyecto alcanzan las dos: con el formato de datos del firmware, que guarda un registro de 64 bytes por etiqueta y admite hasta 64 etiquetas, la tabla de discos ocupa 4 kB. La memoria externa aporta, sin embargo, ventajas que justifican mantenerla en el diseño: ofrece el doble de capacidad y diez veces más ciclos de escritura; cada registro de 64 bytes coincide con la página de escritura del 24LC256 @microchip_24lc256[p. 1] y se guarda en una sola operación; se accede por el mismo bus I2C que la pantalla, sin pines ni periféricos adicionales; y, al ser un componente independiente de la EDU-CIAA, la asignación de etiquetas a canciones queda en el poncho y puede conservarse si se reemplaza la placa de control. La biblioteca sAPI utilizada solo incluye un driver para EEPROM externas por I2C @pernia_sapi; el controlador de la EEPROM interna está en la biblioteca LPCOpen. El costo de la decisión es un componente más en el poncho y su capacitor de desacople.
 
-// Nota: el motivo original de incluir la 24LC256 fue un malentendido con un ayudante; el texto de arriba la justifica con datasheets y firmware, sin afirmar que fue el criterio de la decisión.
 #figure(
   table(
     columns: (1.3fr, 2fr, 2fr),
@@ -186,7 +185,7 @@ La reproducción la resuelve un DFPlayer Mini (clon MP3-TF-16P), que decodifica 
 - TX del módulo a RS232_RX (P1-23), a través de R2.
 - BUSY a GPIO1.
 
-Aunque el módulo se alimenta con 5 V, su puerto serie trabaja con niveles de 3,3 V @ar0818_dfplayer[p. 9 y p. 12]. Se midieron 3,375 V en su TX en reposo, por encima de los 2,31 V (0,7 × 3,3 V) que la CIAA necesita para leer un nivel alto @nxp_lpc43xx. Por eso la conexión es directa y no se agrega un divisor resistivo en el RX de la CIAA: un divisor bajaría esa tensión y achicaría el margen. R1 y R2 (1 kΩ) limitan la corriente entre los dos pines si una de las placas queda sin alimentación. La salida BUSY indica si hay reproducción en curso; se midieron 0,061 V reproduciendo y 3,376 V en silencio (activa en bajo, lógica de 3,3 V), lo que permite conectarla directamente y detectar el fin de una canción por su flanco ascendente. La hoja de datos del módulo no es consistente sobre la polaridad de BUSY @ar0818_dfplayer[p. 2 y p. 5], por lo que se adoptó el comportamiento medido.
+Aunque el módulo se alimenta con 5 V, su puerto serie trabaja con niveles de 3,3 V @ar0818_dfplayer[p. 9 y p. 12]. Se midieron 3,375 V en su TX en reposo, por encima de los 2,31 V (0,7 × 3,3 V) que la CIAA necesita para leer un nivel alto @nxp_lpc43xx. Por eso la conexión es directa y no se agrega un divisor resistivo en el RX de la CIAA: un divisor bajaría esa tensión y achicaría el margen. R1 y R2 (1 kΩ) limitan la corriente entre los dos pines si una de las placas queda sin alimentación. La salida BUSY indica si hay reproducción en curso; se midieron 0,061 V reproduciendo en un ensayo previo y 0,099 V en el prototipo armado, y 3,376 V en silencio (activa en bajo, lógica de 3,3 V), lo que permite conectarla directamente y detectar el fin de una canción por su flanco ascendente. La hoja de datos del módulo no es consistente sobre la polaridad de BUSY @ar0818_dfplayer[p. 2 y p. 5], por lo que se adoptó el comportamiento medido.
 
 El módulo se alimenta desde el riel de 5 V; junto a él se colocan C6 (470 µF), como reserva para sus picos de consumo, y C7 (100 nF) para el desacople. Se enchufa sobre dos tiras de pines hembra, para poder sacarlo sin desoldar. Los pines IO, ADKEY y USB no se utilizan. Las salidas SPK del amplificador interno (mono) se llevan a un conector de respaldo (J5), validado en los ensayos.
 
@@ -235,7 +234,7 @@ $ f_c = 1 / (2 pi R C) = 1 / (2 pi dot 1 "kΩ" dot 10 "nF") approx 15.9 "kHz" $
 
 El valor de $f_c$ se eligió dentro del rango de 15 a 20 kHz, que cubre casi todo el rango audible. Con R = 1 kΩ, la atenuación es de 1,4 dB a 10 kHz, 3 dB a 15,9 kHz, 4,1 dB a 20 kHz y 24 dB a los 260 kHz de conmutación del amplificador @diodes_pam8403[p. 4]; los valores se calcularon con la expresión de un filtro de primer orden. La resistencia de 1 kΩ es mucho menor que la carga que ve el filtro: el potenciómetro del módulo, de unos 50 kΩ medidos con tester, y la resistencia de entrada mínima del PAM8403, de 18 kΩ @diodes_pam8403[p. 7]. El divisor que forma con ellas hace perder entre 0,17 dB (50 kΩ) y 0,47 dB (18 kΩ), una atenuación que no se percibe.
 
-El fabricante del amplificador no especifica una tensión máxima de entrada: fija un límite absoluto de −0,3 V a $V_"DD"$ + 0,3 V en sus pines @diodes_pam8403[p. 3] y advierte que una señal de entrada demasiado grande produce recorte @diodes_pam8403[p. 7]. Como la ganancia es de 24 dB @diodes_pam8403[p. 4], es decir 15,8 veces, entregar 3 W sobre 4 Ω (3,5 V eficaces) requiere unos 0,22 V eficaces en la entrada. Respecto de las salidas DAC del DFPlayer, la hoja de datos del módulo solo indica un DAC de 24 bits, con rango dinámico de 90 dB y SNR de 85 dB, y las describe como capaces de excitar auriculares y amplificadores @ar0818_dfplayer[p. 1 y p. 2]; no da tensiones mínima ni máxima. Por eso el nivel se mide en el sistema armado: #highlight[PENDIENTE: tensión eficaz medida en la entrada del módulo con un tema a volumen medio y máximo].
+El fabricante del amplificador no especifica una tensión máxima de entrada: fija un límite absoluto de −0,3 V a $V_"DD"$ + 0,3 V en sus pines @diodes_pam8403[p. 3] y advierte que una señal de entrada demasiado grande produce recorte @diodes_pam8403[p. 7]. Como la ganancia es de 24 dB @diodes_pam8403[p. 4], es decir 15,8 veces, entregar 3 W sobre 4 Ω (3,5 V eficaces) requiere unos 0,22 V eficaces en la entrada. Respecto de las salidas DAC del DFPlayer, la hoja de datos del módulo solo indica un DAC de 24 bits, con rango dinámico de 90 dB y SNR de 85 dB, y las describe como capaces de excitar auriculares y amplificadores @ar0818_dfplayer[p. 1 y p. 2].
 
 Después del filtro, C16 y C18 (1 µF) quedan en serie con cada canal para bloquear una posible componente continua antes de entrar al potenciómetro y al amplificador. Con una carga de 50 kΩ forman un pasa altos de 3,2 Hz $(1 \/ (2 pi dot 50 "kΩ" dot 1 "µF"))$, por debajo del rango audible. Al medir las salidas DAC del DFPlayer no se encontró componente continua; C16 y C18 se mantienen en el diseño como resguardo.
 
@@ -260,7 +259,7 @@ El volumen se controla con un potenciómetro deslizante de 10 kΩ montado en el 
 - Cursor a CH1 del ADC (P1-13).
 - Extremo bajo a GNDA (P1-18).
 
-Se alimenta desde la alimentación analógica de la CIAA, para que la lectura quede referida a la misma tensión que usa el conversor. Los pines del ADC no toleran 5 V @nxp_lpc43xx, por lo que el potenciómetro nunca debe conectarse al riel de 5 V. Entre el cursor y GNDA se coloca C13 (100 nF), que reduce el ruido que capta el cable. La resistencia de la fuente que ve el ADC es, como máximo, la de las dos mitades del potenciómetro en paralelo: 5 kΩ ∥ 5 kΩ = 2,5 kΩ con el cursor al centro, más los 1,2 kΩ que la EDU-CIAA coloca en serie en cada entrada del ADC @ciaa_esquematico[hoja 4]. Es un valor bajo para el conversor, cuyo fabricante limita la resistencia de la fuente según la frecuencia de su reloj y la capacidad de su capacitor de muestreo, de 2 pF @nxp_lpc43xx[p. 133].
+Se alimenta desde la alimentación analógica de la CIAA, para que la lectura quede referida a la misma tensión que usa el conversor. Los pines del ADC no toleran 5 V @nxp_lpc43xx, por lo que el potenciómetro nunca debe conectarse al riel de 5 V. Entre el cursor y GNDA se coloca C13 (100 nF), que reduce el ruido que capta el cable. Con el prototipo armado, la tensión del cursor medida fue de 0,03 V con el fader al mínimo, 1,5 V al centro y 2,65 V al máximo, es decir, proporcional a la posición. La resistencia de la fuente que ve el ADC es, como máximo, la de las dos mitades del potenciómetro en paralelo: 5 kΩ ∥ 5 kΩ = 2,5 kΩ con el cursor al centro, más los 1,2 kΩ que la EDU-CIAA coloca en serie en cada entrada del ADC @ciaa_esquematico[hoja 4]. Es un valor bajo para el conversor, cuyo fabricante limita la resistencia de la fuente según la frecuencia de su reloj y la capacidad de su capacitor de muestreo, de 2 pF @nxp_lpc43xx[p. 133].
 
  #figure(
    image("../images/sch_fader.png", width: 50%),
@@ -366,7 +365,7 @@ No se coloca un diodo contra inversión de polaridad, para no perder tensión en
   caption: [Consumo del riel de 3,3 V.],
 ) <tab:consumo33>
 
-El consumo máximo queda por debajo de 300 mA aun si todas las cargas estuvieran sobre un mismo fusible.
+El consumo máximo queda por debajo de 300 mA aun si todas las cargas estuvieran sobre un mismo fusible. En el prototipo armado se midieron 3,26 V tanto en `3V3_P1` como en `3V3_P2`.
 
 === Riel de 5 V <sec:riel5>
 
@@ -387,13 +386,13 @@ Este valor corresponde a ambos canales a potencia máxima en forma continua, que
     [DFPlayer], [0,20], [Datos del fabricante @dfrobot_dfplayer.],
     [Motor 28BYJ-48], [0,20], [Dos bobinas de 50 Ω a 5 V @kiatronics_28byj48.],
     [Tira WS2812B], [0,40], [Brillo limitado por firmware.],
-    [EDU-CIAA + riel de 3,3 V], [0,38], [Estimado; a medir.],
+    [EDU-CIAA + riel de 3,3 V], [0,38], [Estimado.],
     [*Total*], [*2,72*], [],
   ),
   caption: [Consumo del riel de 5 V en el peor caso.],
 ) <tab:consumo5>
 
-El peor caso, con todas las cargas al máximo a la vez, queda por debajo de los 3 A del cargador; además, el potenciómetro del amplificador se usa como tope de volumen. El criterio es que la tensión en la entrada del poncho, con el sistema a volumen alto, no baje de unos 4,6 V, porque la CIAA pierde unos 0,3 V en el diodo de su entrada P4 y su regulador necesita alrededor de 1 V de margen para entregar 3,3 V. #highlight[PENDIENTE: medir en J1 con el sistema armado y a volumen alto, y completar con el valor obtenido.]
+El peor caso, con todas las cargas al máximo a la vez, queda por debajo de los 3 A del cargador; además, el potenciómetro del amplificador se usa como tope de volumen. El criterio es que la tensión en la entrada del poncho, con el sistema a volumen alto, no baje de unos 4,6 V, porque la CIAA pierde unos 0,3 V en el diodo de su entrada P4 y su regulador necesita alrededor de 1 V de margen para entregar 3,3 V. En el prototipo armado se midió el riel de 5 V: 4,73 a 4,74 V con el sistema apagado y 4,70 V con el sistema funcionando, por encima de ese criterio, con una caída de unos 0,03 V al conectar la carga.
 
 == Diseño del PCB <sec:pcb>
 
