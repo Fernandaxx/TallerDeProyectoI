@@ -16,3 +16,179 @@ En este apéndice se muestran las dos caras del PCB y una vista 3D preliminar, g
   image("../images/pcb_3d.png", width: 80%),
   caption: [Vista 3D preliminar del poncho. Algunos componentes (DFPlayer y tiras de pines de P1 y P2) no tienen modelo 3D y solo se ven sus pads.],
 ) <fig:pcb-3d>
+
+
+= Organización y documentación del proyecto <ap:estructura-proyecto>
+
+Los archivos generados durante el desarrollo del proyecto se
+organizan en directorios que reúnen el firmware de la
+EDU-CIAA-NXP, las bibliotecas utilizadas, el diseño electrónico
+y la documentación técnica.
+
+En la @fig:estructura-proyecto se presenta la estructura de
+los principales archivos y directorios del proyecto. Para
+facilitar su lectura, se omiten los ejemplos, las plantillas
+y las bibliotecas del entorno firmware_v3 que no se utilizan
+en la aplicación.
+
+#figure(
+  {
+    set text(size: 8pt)
+    raw(read("estructura_proyecto.txt"), block: true)
+  },
+  kind: image,
+  caption: [Estructura general de los archivos del proyecto.],
+) <fig:estructura-proyecto>
+
+El directorio `program/` contiene el código fuente del
+firmware y sus correspondientes archivos de encabezado,
+organizados de acuerdo con la arquitectura descripta en la
+Sección 5. El archivo `config.mk`, junto con el `Makefile`
+del entorno firmware_v3, establece la configuración de
+compilación de la aplicación.
+
+Las bibliotecas utilizadas se encuentran en `libs/` e
+incluyen sAPI, LPCOpen, CMSIS y U8g2.
+
+Por su parte, el directorio `Kicad/JUKEBOX/` reúne los
+archivos del diseño electrónico, incluyendo el esquemático,
+el PCB del poncho y las bibliotecas locales de símbolos y
+huellas.
+
+Finalmente, el directorio `documentation/informe/` contiene
+los archivos fuente del presente informe, las figuras y las
+referencias bibliográficas.
+
+
+= Protocolos de comunicación
+
+== Protocolo de comunicación del DFPlayer <ap:protocolo-dfplayer>
+
+La comunicación entre la EDU-CIAA-NXP y el módulo
+DFPlayer se realiza mediante UART a 9600 baudios,
+utilizando tramas de comandos de 10 bytes, según
+el protocolo del fabricante @dfrobot_dfplayer.
+
+En la @tab:comandos-dfplayer se presentan los comandos
+utilizados en la implementación del driver y los
+parámetros correspondientes a cada operación.
+
+#figure(
+  table(
+    columns: (0.8fr, 2fr, 2fr),
+    inset: 5pt,
+    stroke: 0.5pt,
+    align: (center, left, left),
+
+    table.header([*Comando*], [*Función*], [*Parámetro*]),
+
+    [`0x0F`], [Reproducir pista], [Número de carpeta y pista],
+    [`0x16`], [Detener reproducción], [0],
+    [`0x0E`], [Pausar reproducción], [0],
+    [`0x0D`], [Continuar reproducción], [0],
+    [`0x06`], [Ajustar volumen], [0 a 30],
+    [`0x19`], [Desactivar repetición de pista], [1],
+    [`0x11`], [Desactivar repetición global], [0],
+    [`0x4E`], [Consultar cantidad de pistas], [Carpeta 02],
+  ),
+  caption: [
+    Comandos del DFPlayer utilizados en el firmware.
+  ],
+) <tab:comandos-dfplayer>
+
+
+= Videos demostrativos <ap:videos-demostrativos>
+
+== Efectos luminosos
+
+El siguiente video muestra el funcionamiento de los cinco
+efectos luminosos implementados: _Static_, _Blink_,
+_Breath_, _Chase_ y _Comet_.
+
+*Enlace:* [Pendiente de incorporar.]
+
+== Funcionamiento integral del prototipo
+
+Demostración del funcionamiento del tocadiscos digital,
+incluyendo la identificación de discos, la reproducción
+musical, el movimiento del motor, la iluminación y el
+modo de configuración.
+
+*Enlace:* [Pendiente de incorporar.]
+
+#pagebreak()
+= Fabricación y montaje del PCB <ap:fabricacion-pcb>
+
+Una vez finalizado el diseño del circuito impreso y
+aprobado por la cátedra, se procedió a su fabricación
+mediante el método de transferencia térmica de tóner.
+El proceso se llevó a cabo en el ATEI y comprendió las siguientes
+etapas:
+
++ *Preparación de la placa:* se cortó la placa de cobre
+  según las dimensiones establecidas en el diseño del PCB
+  y se limpió su superficie para eliminar impurezas y
+  favorecer la adherencia del tóner.
+
++ *Transferencia del circuito:* se imprimió el diseño
+  de las pistas mediante una impresora láser y se
+  transfirió a la superficie de cobre mediante el
+  planchado durante aproximadamente 10 minutos.
+
++ *Ataque químico:* se sumergió la placa en una solución
+  corrosiva para eliminar el cobre que no se encontraba
+  protegido por el tóner, conservando las pistas y los
+  pads correspondientes al diseño.
+
++ *Perforación:* se realizaron las perforaciones
+  correspondientes a los terminales de los componentes
+  y conectores mediante una perforadora de banco.
+
++ *Montaje y soldadura:* se colocaron los componentes
+  sobre la placa y se soldaron sus terminales,
+  respetando la distribución y orientación establecidas
+  en el diseño.
+
+En la @fig:proceso-fabricacion-pcb se presentan distintas
+etapas del proceso de fabricación y montaje.
+
+#figure(
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 12pt,
+    row-gutter: 12pt,
+    [
+      // Compensa el margen transparente de la imagen sin alterar la foto.
+      #box(width: 100%, height: 4.7cm, clip: true)[
+        #place(center + horizon)[
+          #image("../images/pcb_fabricacion.png", width: 140%)
+        ]
+      ]
+      #align(center)[(a) Placa antes de la perforación.]
+    ],
+    [
+      #image("../images/pcb_perforado.png", width: 100%, height: 4.7cm, fit: "contain")
+      #align(center)[(b) Placa perforada.]
+    ],
+
+    [
+      #image("../images/pcb_soldadura.png", width: 100%, height: 7cm, fit: "contain")
+      #align(center)[(c) Soldadura de los componentes.]
+    ],
+    [
+      #image("../images/pcb_montado.png", width: 100%, height: 7cm, fit: "contain")
+      #align(center)[(d) Componentes montados.]
+    ],
+  ),
+  kind: image,
+  placement: none,
+  caption: [Etapas del proceso de fabricación y montaje del circuito impreso.],
+) <fig:proceso-fabricacion-pcb>
+
+El único inconveniente durante la fabricación fue
+la superposición de los nombres de los
+integrantes impresos sobre la placa. Este defecto
+es exclusivamente estético y resulta prácticamente
+imperceptible una vez integrado el PCB en el prototipo,
+sin afectar su funcionamiento ni su montaje sobre
+la EDU-CIAA-NXP.

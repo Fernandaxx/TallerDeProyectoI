@@ -57,3 +57,5 @@ Todos los módulos comparten una referencia de masa común (GND). En la @fig-blo
   caption: [Esquema general de alimentación del sistema.],
   kind: image,
 ) <fig-bloques2>
+
+#pagebreak()

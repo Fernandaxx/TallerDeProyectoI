@@ -1,0 +1,135 @@
+<svg viewBox="0 0 1180 470" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .state { stroke:#000000; stroke-width:1.4; rx:18; ry:18; }
+      .normal { fill:#dbe8f6; }
+      .special { fill:#dff0e8; }
+      .warn { fill:#fce5cd; }
+      .error { fill:#f4cccc; }
+      .text { font-family: Arial, sans-serif; font-size:14px; fill:#000000; }
+      .small { font-family: Arial, sans-serif; font-size:12px; fill:#000000; }
+      .arrow { stroke:#000000; stroke-width:1.4; fill:none; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#000000"></polygon>
+    </marker>
+  </defs>
+
+  <!-- Estados -->
+  <rect x="190" y="40" width="150" height="46" class="state normal"></rect>
+  <text x="265" y="68" text-anchor="middle" class="text">INICIO</text>
+
+  <rect x="30" y="40" width="120" height="46" class="state error"></rect>
+  <text x="90" y="68" text-anchor="middle" class="text">ERROR</text>
+
+  <rect x="190" y="180" width="150" height="46" class="state normal"></rect>
+  <text x="265" y="208" text-anchor="middle" class="text">ESPERA</text>
+
+  <rect x="430" y="180" width="170" height="46" class="state warn"></rect>
+  <text x="515" y="208" text-anchor="middle" class="text">IDENTIFICANDO</text>
+
+  <rect x="760" y="180" width="190" height="46" class="state special"></rect>
+  <text x="855" y="208" text-anchor="middle" class="text">REPRODUCIENDO</text>
+
+  <rect x="760" y="40" width="180" height="46" class="state special"></rect>
+  <text x="850" y="68" text-anchor="middle" class="text">CONFIGURACIÓN</text>
+
+  <rect x="760" y="320" width="160" height="46" class="state warn"></rect>
+  <text x="840" y="348" text-anchor="middle" class="text">FIN_PISTA</text>
+
+  <rect x="190" y="320" width="180" height="46" class="state warn"></rect>
+  <text x="280" y="343" text-anchor="middle" class="text">NO REGISTRADO</text>
+
+  <!-- Flechas principales -->
+
+  <!-- ERROR -> INICIO -->
+  <path d="M150 63 H190" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="170" y="52" text-anchor="middle" class="small">250 ticks</text>
+
+  <!-- INICIO -> ESPERA -->
+  <path d="M265 86 V180" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="278" y="136" class="small">100 ticks</text>
+
+  <!-- ESPERA -> IDENTIFICANDO -->
+  <path d="M340 203 H430" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="385" y="190" text-anchor="middle" class="small">disco registrado</text>
+
+  <!-- ESPERA -> NO REGISTRADO -->
+  <path d="M265 226 V320" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="279" y="277" class="small">disco no registrado</text>
+
+  <!-- IDENTIFICANDO -> REPRODUCIENDO -->
+  <path d="M600 203 H760" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="680" y="190" text-anchor="middle" class="small">registrado y 25 ticks</text>
+
+  <!-- REPRODUCIENDO -> FIN_PISTA -->
+  <path d="M840 226 V320" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="853" y="278" class="small">termina la canción</text>
+
+  <!-- REPRODUCIENDO -> ESPERA -->
+  <path d="M760 195
+           H660
+           V140
+           H265
+           V180" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="575" y="129" text-anchor="middle" class="small">sin disco</text>
+
+  <!-- FIN_PISTA -> IDENTIFICANDO -->
+  <path d="M760 343
+           H680
+           V250
+           H515
+           V226" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="650" y="332" text-anchor="middle" class="small">cambia disco</text>
+
+  <!-- FIN_PISTA -> ESPERA -->
+  <path d="M760 355
+           H620
+           V410
+           H265
+           V226" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="520" y="401" text-anchor="middle" class="small">sin disco</text>
+
+  <!-- NO REGISTRADO -> ESPERA -->
+  <path d="M220 320
+           V280
+           H175
+           V203
+           H190" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="160" y="270" text-anchor="middle" class="small">sin disco</text>
+
+  <!-- NO REGISTRADO -> CONFIGURACIÓN -->
+  <path d="M370 343
+           H690
+           V63
+           H760" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="635" y="332" text-anchor="middle" class="small">botón config.</text>
+
+  <!-- CONFIGURACIÓN -> REPRODUCIENDO -->
+  <path d="M850 86 V180" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="865" y="136" class="small">confirma</text>
+
+  <!-- CONFIGURACIÓN -> ESPERA -->
+  <path d="M760 55
+           H650
+           V120
+           H265
+           V180" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="625" y="109" text-anchor="middle" class="small">cancela</text>
+
+  <!-- CONFIGURACIÓN -> ERROR -->
+  <path d="M760 40
+           H700
+           V15
+           H90
+           V40" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="440" y="24" text-anchor="middle" class="small">error al guardar</text>
+
+  <!-- Nota opcional de pausa -->
+  <path d="M950 203 H1030" class="arrow" marker-end="url(#arrowhead)"></path>
+  <path d="M1030 203
+           C1060 203, 1060 150, 1010 150
+           H905
+           C875 150, 875 180, 875 180" class="arrow" marker-end="url(#arrowhead)"></path>
+  <text x="1018" y="190" text-anchor="middle" class="small">botón pausa / continuar</text>
+</svg>

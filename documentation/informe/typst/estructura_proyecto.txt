@@ -1,0 +1,41 @@
+TallerDeProyectoI/
+├── Makefile
+├── program/
+│   ├── config.mk
+│   ├── inc/
+│   │   ├── main.h
+│   │   ├── mef.h
+│   │   ├── drivers/
+│   │   └── modules/
+│   └── src/
+│       ├── main.c
+│       ├── mef.c
+│       ├── drivers/
+│       │   ├── dfplayer.c
+│       │   ├── eeprom.c
+│       │   ├── motor.c
+│       │   ├── neopixel.c
+│       │   ├── oled.c
+│       │   └── rc522.c
+│       └── modules/
+│           ├── biblioteca.c
+│           ├── botones.c
+│           ├── display.c
+│           ├── efectos.c
+│           ├── reproductor.c
+│           ├── rfid.c
+│           └── volumen.c
+├── libs/
+│   ├── sapi/
+│   ├── lpc_open/
+│   ├── cmsis_core/
+│   └── u8g2/
+├── Kicad/JUKEBOX/
+│   ├── JUKEBOX.kicad_pro
+│   ├── JUKEBOX.kicad_sch
+│   └── JUKEBOX.kicad_pcb
+└── documentation/informe/
+    ├── Informe.typ
+    ├── bibliografia.bib
+    ├── typst/
+    └── images/

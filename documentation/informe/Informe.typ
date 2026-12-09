@@ -81,7 +81,7 @@
   #text(size: 16pt, style: "italic")["Reproductor musical interactivo con selección mediante RFID/NFC"] \
   #v(0.8cm)
 
-  #text(size: 18pt, style: "italic")[Informe de Avance 2]
+  #text(size: 18pt, style: "italic")[Informe Final]
 ]
 
 #v(1fr)
@@ -104,7 +104,7 @@
 #align(center)[
   #text(size: 11pt)[
     Universidad Nacional de La Plata \
-    5 de noviembre de 2026
+    11 de Diciembre de 2026
   ]
 ]
 
@@ -184,8 +184,9 @@
 #include "typst/3-requerimientos.typ"
 #include "typst/4-diseno-hw.typ"
 #include "typst/5-diseno-sw.typ"
-//#include "typst/6-ensayos-y-avances.typ"
-#include "typst/cronograma-y-tareas-3.typ"
+#include "typst/6-ensayos-y-mediciones.typ"
+#include "typst/7-conclusion.typ"
+#include "typst/division-tareas.typ"
 #pagebreak()
 
 // ==========================================
@@ -251,3 +252,6 @@
 #include "typst/A2-esquematico.typ"
 #pagebreak(weak: true)
 #include "typst/A3-pcb.typ"
+
+#pagebreak()
+#include "typst/cronograma-final.typ"

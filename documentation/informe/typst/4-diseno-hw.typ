@@ -8,9 +8,13 @@ El diseño contempla todas las funcionalidades del proyecto. Dentro de ellas se 
 Este capítulo describe la *versión final* del esquemático y del PCB del poncho, que es la que se fabricó y se ensambló en el prototipo. La @tab:decisiones resume las decisiones de diseño principales y el criterio de cada una; el detalle de cada bloque se desarrolla en las secciones siguientes.
 
 #figure(
-  table(
-    columns: (1.5fr, 3.6fr, 1fr),
-    inset: 5pt,
+  {
+    set text(size: 10pt)
+    set par(leading: 0.35em)
+    set ref(supplement: none)
+    table(
+    columns: (1.5fr, 3.6fr, 0.7fr),
+    inset: (x: 3pt, y: 2.5pt),
     stroke: 0.5pt,
     align: left + horizon,
     [*Decisión*], [*Criterio*], [*Sección*],
@@ -24,7 +28,8 @@ Este capítulo describe la *versión final* del esquemático y del PCB del ponch
     [Volumen con potenciómetro lineal al ADC], [La tensión del cursor es proporcional a la posición; el firmware la traduce a los 31 niveles del DFPlayer. Se alimenta desde VDDA para que la lectura quede referida al conversor.], [@sec:interfaces],
     [Motor manejado directo desde los GPIO], [El ULN2003 conduce con 2,4 V en la entrada, por debajo de los 3,3 V del GPIO; se agregan resistencias de 10 kΩ a masa para el estado de reset.], [@sec:interfaces],
     [Placa de una capa con plano de masa], [Fabricación por transferencia de tóner y ácido: componentes de inserción, pistas de 1 mm y plano de masa; el poncho tiene el tamaño de la EDU-CIAA y solo se sueldan 44 de los 80 pines de P1 y P2.], [@sec:pcb],
-  ),
+    )
+  },
   caption: [Decisiones de diseño principales.],
 ) <tab:decisiones>
 
