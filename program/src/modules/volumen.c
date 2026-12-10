@@ -9,6 +9,7 @@
 
 /* Banda muerta en cuentas de ADC (~1 paso de 31 niveles es ~32 cuentas) */
 #define HISTERESIS_ADC      16U
+#define ADC_FONDO_ESCALA    1023U   // 10 bits
 
 static uint16_t muestras[N_MUESTRAS];
 static uint8_t  idxMuestra = 0;
@@ -16,6 +17,14 @@ static uint8_t  volumenActual = 20;     // Coincide con mp3Init()
 static uint16_t ultimoAdcAplicado = 0;
 static bool_t   cambioPendiente = FALSE;
 static uint16_t promedioActual = 0;     // ultima posicion filtrada del fader (0-1023)
+
+// Lee el fader invertido: alto <-> bajo
+static uint16_t leerFader(void)
+{
+    uint16_t raw = adcRead(VOLUMEN_ADC_CH);
+    if (raw > ADC_FONDO_ESCALA) raw = ADC_FONDO_ESCALA;   // por las dudas
+    return ADC_FONDO_ESCALA - raw;
+}
 
 static uint8_t adcAVolumen(uint16_t adc)
 {
@@ -30,7 +39,7 @@ static uint8_t adcAVolumen(uint16_t adc)
 
 void volumenInit(void)
 {
-    uint16_t inicial = adcRead(VOLUMEN_ADC_CH);
+    uint16_t inicial = leerFader();
     promedioActual = inicial;
     uint8_t i;
 
@@ -51,7 +60,7 @@ void tareaVolumen(void)
     uint8_t nuevoVol;
     uint8_t i;
 
-    muestras[idxMuestra] = adcRead(VOLUMEN_ADC_CH);
+    muestras[idxMuestra] = leerFader();
     idxMuestra = (idxMuestra + 1U) % N_MUESTRAS;
 
     for (i = 0; i < N_MUESTRAS; i++) {

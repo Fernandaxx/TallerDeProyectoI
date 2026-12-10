@@ -27,6 +27,7 @@ typedef enum {
     UI_INICIO = 0,
     UI_ESPERA,
     UI_REPRODUCIENDO,
+    UI_PAUSA,
     UI_FIN_PISTA,
     UI_NO_REGISTRADO,
     UI_CONFIG_PISTA,

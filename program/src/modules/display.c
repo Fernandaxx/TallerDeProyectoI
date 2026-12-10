@@ -140,6 +140,18 @@ static void drawPlayingScreen(void)
     drawSpinningDisc(angle);
 }
 
+static void drawPauseScreen(void)
+{
+    u8g2_SetFont(&u8g2, u8g2_font_t0_14_tr);
+    u8g2_DrawBox(&u8g2, 2, 2, 3, 9);          // icono de pausa
+    u8g2_DrawBox(&u8g2, 7, 2, 3, 9);
+    u8g2_DrawStr(&u8g2, 15, 10, "PAUSA");
+
+    u8g2_SetFont(&u8g2, u8g2_font_5x8_tf);
+    u8g2_DrawStr(&u8g2, centrar(titulo), 35, titulo);
+    u8g2_DrawStr(&u8g2, centrar(artista), 47, artista);
+}
+
 static void drawTrackEndScreen(void)//CALCULAR POSICION
 {
     u8g2_SetFont(&u8g2, u8g2_font_t0_14_tr);
@@ -269,6 +281,7 @@ static void dibujarPantalla(void)
     case UI_INICIO:        drawInitScreen();        break;
     case UI_ESPERA:        drawWaitingScreen();     break;
     case UI_REPRODUCIENDO: drawPlayingScreen();     break;
+    case UI_PAUSA:         drawPauseScreen();       break;
     case UI_FIN_PISTA:     drawTrackEndScreen();    break;
     case UI_NO_REGISTRADO: drawUnknownDiscScreen(); break;
     case UI_CONFIG_PISTA:  drawConfigPista();  break;

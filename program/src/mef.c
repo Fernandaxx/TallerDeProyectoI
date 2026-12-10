@@ -77,8 +77,15 @@ void cambiarEstado(state_t estado)
         break;
 
     case MEF_IDENTIFICANDO:
+        botonSePulso(BOTON_PAUSA);          // descarta pulsaciones viejas
         reproductorPista(tagActual.pista);
         efectosApagar();
+        break;
+
+    case MEF_PAUSA:
+        reproductorPausaContinuar();        // pausa
+        efectosApagar();                    // frena motor y luces
+        uiMostrar(UI_PAUSA);
         break;
 
     case MEF_REPRODUCIENDO:
@@ -145,8 +152,25 @@ void mefActualizar(void)
             reproductorVolumen(volumenObtener());
         if (!rfidHayDisco())
             cambiarEstado(MEF_ESPERA);
-        else if (reproductorFinPista())
+        else if (rfidCambioDisco())
+            cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
+        else if (botonSePulso(BOTON_PAUSA))
+            cambiarEstado(MEF_PAUSA);
+        else if (ticksEnEstado >= 25 && reproductorFinPista())   // gracia tras reanudar
             cambiarEstado(MEF_FIN_PISTA);
+        break;
+
+    case MEF_PAUSA:
+        if (volumenCambio())
+            reproductorVolumen(volumenObtener());
+        if (!rfidHayDisco())
+            cambiarEstado(MEF_ESPERA);
+        else if (rfidCambioDisco())
+            cambiarEstado(identificarDisco() ? MEF_IDENTIFICANDO : MEF_NO_REGISTRADO);
+        else if (botonSePulso(BOTON_PAUSA)) {
+            reproductorPausaContinuar();    // reanuda
+            cambiarEstado(MEF_REPRODUCIENDO);
+        }
         break;
 
     case MEF_FIN_PISTA:
