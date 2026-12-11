@@ -186,7 +186,7 @@
 #include "typst/5-diseno-sw.typ"
 #include "typst/6-ensayos-y-mediciones.typ"
 #include "typst/7-conclusion.typ"
-#include "typst/division-tareas.typ"
+// La división de tareas se incluye en typst/9-apendices.typ.
 #pagebreak()
 
 // ==========================================
@@ -247,11 +247,5 @@
 #pagebreak()
 #set heading(numbering: "A.1.1.", supplement: [Apéndice])
 #counter(heading).update(0)
-#include "typst/A1-materiales.typ"
-#pagebreak(weak: true)
-#include "typst/A2-esquematico.typ"
-#pagebreak(weak: true)
-#include "typst/A3-pcb.typ"
 
-#pagebreak()
-#include "typst/cronograma-final.typ"
+#include "typst/9-apendices.typ"
