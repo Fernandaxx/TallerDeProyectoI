@@ -12,6 +12,8 @@ final prevista para el 11 de diciembre de 2026.
 
 
 
+
+
 #let e = table.cell(fill: rgb("#b6d7a8"))[]
 #let v = table.cell(fill: rgb("#a2c4c9"))[]
 #let d = table.cell(fill: rgb("#ffe599"))[]
@@ -26,10 +28,10 @@ final prevista para el 11 de diciembre de 2026.
 ]
 
 #let periodo(nombre) = (
-  table.cell(colspan: 11, fill: rgb("#eeeeee"))[*#nombre*],
+  table.cell(colspan: 17, fill: rgb("#eeeeee"))[*#nombre*],
 )
 
-#let fila(nombre, marca, indices) = ([#nombre],) + range(10).map(i => if i in indices { marca } else { [] })
+#let fila(nombre, marca, indices) = ([#nombre],) + range(16).map(i => if i in indices { marca } else { [] })
 
 #figure(
   {
@@ -37,8 +39,8 @@ final prevista para el 11 de diciembre de 2026.
     set par(leading: 0.35em)
 
     table(
-      columns: (5cm,) + (1fr,) * 10,
-      align: (left,) + (center,) * 10,
+      columns: (4.8cm,) + (1fr,) * 16,
+      align: (left,) + (center,) * 16,
       stroke: 0.4pt + gray,
       inset: (x: 2pt, y: 3pt),
 
@@ -47,20 +49,15 @@ final prevista para el 11 de diciembre de 2026.
         [*Ago.*],
         table.cell(colspan: 2)[*Septiembre*],
         table.cell(colspan: 2)[*Octubre*],
-        table.cell(colspan: 2)[*Noviembre*],
+        table.cell(colspan: 8)[*Noviembre*],
         [*Nov./dic.*],
         table.cell(colspan: 2)[*Diciembre*],
 
-        [31],
-        [1–15],
-        [16–30],
-        [1–15],
-        [16–31],
-        [1–5],
-        [6–29],
-        [30/11–6/12],
-        [7–9],
-        [10–11],
+        ..(
+          [31], [1–15], [16–30], [1–15], [16–31],
+          [1–5], [6–12], [13], [14–16], [17], [18–23], [24], [25–29],
+          [30/11–6/12], [7–9], [10–11],
+        ).map(dia => text(size: 6.5pt, dia)),
       ),
 
       ..periodo("Etapa inicial e investigación"),
@@ -81,17 +78,17 @@ final prevista para el 11 de diciembre de 2026.
       ..fila(
         "Esquemático y asignación de pines",
         d,
-        (2, 3, 5, 7, 8),
+        (2, 3, 5, 13, 14),
       ),
       ..fila(
         "Arquitectura y máquina de estados",
         d,
-        (3, 4, 5, 7, 8),
+        (3, 4, 5, 13, 14),
       ),
       ..fila(
         "Diseño y revisión del PCB",
         d,
-        (5, 8),
+        (5, 14),
       ),
 
       ..periodo("Desarrollo e integración del firmware"),
@@ -109,27 +106,27 @@ final prevista para el 11 de diciembre de 2026.
       ..fila(
         "Lector RFID, motor y NeoPixel",
         c,
-        (3, 4, 5, 7, 8),
+        (3, 4, 5, 13, 14),
       ),
       ..fila(
         "DFPlayer e integración de audio",
         c,
-        (4, 5, 7, 8),
+        (4, 5, 13, 14),
       ),
       ..fila(
         "EEPROM y biblioteca de discos",
         c,
-        (4, 5, 8),
+        (4, 5, 14),
       ),
       ..fila(
         "Botones y control de volumen",
         c,
-        (7, 8),
+        (13, 14),
       ),
       ..fila(
         "Modo configuración y cinco efectos",
         c,
-        (8,),
+        (14,),
       ),
 
       ..periodo("Construcción y validación"),
@@ -137,12 +134,18 @@ final prevista para el 11 de diciembre de 2026.
       ..fila(
         "Fabricación, soldadura y montaje del poncho",
         f,
-        (7,),
+        (7, 9, 11),
       ),
       ..fila(
-        "Pruebas del sistema sobre el PCB",
+        "Pruebas del sistema sobre el poncho",
         f,
-        (7,),
+        (11, 12, 13, 14, 15),
+      ),
+
+      ..fila(
+        "Ajustes de integración y funciones faltantes",
+        c,
+        (11, 12, 13, 14, 15),
       ),
 
       ..periodo("Documentación y cierre"),
@@ -155,11 +158,11 @@ final prevista para el 11 de diciembre de 2026.
       ..fila(
         "Informe final, fotografías y anexos",
         f,
-        (8,),
+        (14,),
       ),
 
       [Revisión final y preparación de la entrega],
-      [], [], [], [], [], [], [], [], f, p,
+      [], [], [], [], [], [], [], [], [], [], [], [], [], [], f, p,
 
       ..periodo("Hitos de entrega de informes"),
 
@@ -181,7 +184,7 @@ final prevista para el 11 de diciembre de 2026.
       ..fila(
         "Informe final — 11/12/2026",
         mp,
-        (9,),
+        (15,),
       ),
     )
   },

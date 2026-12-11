@@ -18,46 +18,6 @@ En este apéndice se muestran las dos caras del PCB y una vista 3D preliminar, g
 ) <fig:pcb-3d>
 
 
-= Organización y documentación del proyecto <ap:estructura-proyecto>
-
-Los archivos generados durante el desarrollo del proyecto se
-organizan en directorios que reúnen el firmware de la
-EDU-CIAA-NXP, las bibliotecas utilizadas, el diseño electrónico
-y la documentación técnica.
-
-En la @fig:estructura-proyecto se presenta la estructura de
-los principales archivos y directorios del proyecto. Para
-facilitar su lectura, se omiten los ejemplos, las plantillas
-y las bibliotecas del entorno firmware_v3 que no se utilizan
-en la aplicación.
-
-#figure(
-  {
-    set text(size: 8pt)
-    raw(read("estructura_proyecto.txt"), block: true)
-  },
-  kind: image,
-  caption: [Estructura general de los archivos del proyecto.],
-) <fig:estructura-proyecto>
-
-El directorio `program/` contiene el código fuente del
-firmware y sus correspondientes archivos de encabezado,
-organizados de acuerdo con la arquitectura descripta en la
-Sección 5. El archivo `config.mk`, junto con el `Makefile`
-del entorno firmware_v3, establece la configuración de
-compilación de la aplicación.
-
-Las bibliotecas utilizadas se encuentran en `libs/` e
-incluyen sAPI, LPCOpen, CMSIS y U8g2.
-
-Por su parte, el directorio `Kicad/JUKEBOX/` reúne los
-archivos del diseño electrónico, incluyendo el esquemático,
-el PCB del poncho y las bibliotecas locales de símbolos y
-huellas.
-
-Finalmente, el directorio `documentation/informe/` contiene
-los archivos fuente del presente informe, las figuras y las
-referencias bibliográficas.
 
 
 = Protocolos de comunicación
@@ -187,3 +147,131 @@ es exclusivamente estético y resulta prácticamente
 imperceptible una vez integrado el PCB en el prototipo,
 sin afectar su funcionamiento ni su montaje sobre
 la EDU-CIAA-NXP.
+
+
+
+
+= Organización y documentación del proyecto <ap:estructura-proyecto>
+
+Los archivos generados durante el desarrollo del
+proyecto se organizan en directorios que reúnen el
+firmware de la EDU-CIAA-NXP, las bibliotecas utilizadas,
+el diseño electrónico y la documentación técnica.
+
+== Estructura de archivos
+
+En la @fig:estructura-proyecto se presenta la estructura
+de los principales archivos y directorios del proyecto.
+Para facilitar su lectura, se omiten los ejemplos,
+las plantillas y las bibliotecas del entorno
+firmware_v3 que no se utilizan en la aplicación.
+
+#figure(
+  {
+    set text(size: 8.5pt)
+    raw(read("estructura_proyecto.txt"), block: true)
+  },
+  kind: image,
+  placement: none,
+  caption: [
+    Estructura general de los archivos del proyecto.
+  ],
+) <fig:estructura-proyecto>
+
+El directorio `program/` contiene el código fuente
+del firmware y sus correspondientes archivos de
+encabezado, organizados de acuerdo con la arquitectura
+descripta en el capítulo de diseño de software.
+El archivo `config.mk`, junto con el `Makefile` del
+entorno firmware_v3, establece la configuración de
+compilación de la aplicación.
+
+Las bibliotecas utilizadas se encuentran en `libs/`
+e incluyen sAPI, LPCOpen, CMSIS y U8g2.
+
+Por su parte, el directorio `Kicad/JUKEBOX/` reúne
+los archivos del diseño electrónico, incluyendo
+el esquemático, el PCB del poncho y las bibliotecas
+locales de símbolos y huellas.
+
+El directorio `test/` contiene los programas utilizados
+durante los ensayos individuales de hardware y software.
+
+Finalmente, el directorio `documentation/` contiene
+la documentación técnica de los componentes y los
+archivos correspondientes a los informes del proyecto,
+incluyendo sus figuras y referencias bibliográficas.
+
+== Herramientas y programas utilizados
+
+En la @tab:herramientas-desarrollo se resumen las
+principales herramientas utilizadas durante las etapas
+de diseño, desarrollo y documentación del proyecto.
+
+#figure(
+  table(
+    columns: (1.5fr, 3fr),
+    inset: 5pt,
+    stroke: 0.5pt,
+    align: left + horizon,
+
+    table.header([*Herramienta*], [*Aplicación en el proyecto*]),
+
+    [Visual Studio Code], [Edición y desarrollo del código fuente del firmware.],
+
+    [GNU Arm Embedded Toolchain],
+    [Compilación del firmware para el procesador
+      ARM Cortex-M4.],
+
+    [Make],
+    [Automatización del proceso de compilación
+      del firmware.],
+
+    [Firmware v3 / sAPI],
+    [Entorno de desarrollo y acceso a los periféricos
+      de la EDU-CIAA-NXP.],
+
+    [LPCOpen y CMSIS],
+    [Bibliotecas de soporte del microcontrolador
+      LPC4337 y del núcleo ARM Cortex-M4.],
+
+    [U8g2],
+    [Biblioteca gráfica utilizada para el control
+      de la pantalla OLED.],
+
+    [KiCad],
+    [Diseño del esquemático y del circuito impreso.
+      Verificación de reglas eléctricas (ERC) y
+      de diseño (DRC).],
+
+    [Git y GitHub],
+    [Control de versiones, seguimiento de modificaciones
+      y desarrollo colaborativo.],
+
+    [Typst],
+    [Redacción, composición y generación de los
+      informes técnicos.],
+  ),
+  kind: table,
+  placement: none,
+  caption: [
+    Herramientas y bibliotecas utilizadas durante
+    el desarrollo del proyecto.
+  ],
+) <tab:herramientas-desarrollo>
+
+== Repositorio del proyecto
+
+Durante el desarrollo se utilizó GitHub como plataforma
+de control de versiones, permitiendo mantener un registro
+de las modificaciones realizadas y facilitar el trabajo
+colaborativo entre los integrantes del grupo.
+
+El código fuente del firmware, las bibliotecas utilizadas,
+los programas de ensayo, los archivos de diseño electrónico
+y la documentación generada durante las distintas etapas
+del proyecto se encuentran disponibles en el siguiente
+enlace: #link("https://github.com/Fernandaxx/TallerDeProyectoI")[
+  Repositorio — Taller de Proyecto I.
+]
+#pagebreak()

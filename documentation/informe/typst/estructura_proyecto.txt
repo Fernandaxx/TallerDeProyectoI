@@ -20,6 +20,7 @@ TallerDeProyectoI/
 │       └── modules/
 │           ├── biblioteca.c
 │           ├── botones.c
+│           ├── configuracion.c
 │           ├── display.c
 │           ├── efectos.c
 │           ├── reproductor.c
@@ -31,11 +32,7 @@ TallerDeProyectoI/
 │   ├── cmsis_core/
 │   └── u8g2/
 ├── Kicad/JUKEBOX/
-│   ├── JUKEBOX.kicad_pro
-│   ├── JUKEBOX.kicad_sch
-│   └── JUKEBOX.kicad_pcb
-└── documentation/informe/
-    ├── Informe.typ
-    ├── bibliografia.bib
-    ├── typst/
-    └── images/
+├── test/
+└── documentation/
+    ├── DATASHEETS/
+    └── informe/
