@@ -1,5 +1,5 @@
 
-= Ensayos y mediciones (agregen sus dificultades) <sec:ensayos>
+= Ensayos y mediciones  <sec:ensayos>
 
 == Construcción e integración del prototipo
 
@@ -18,24 +18,32 @@ Una vez finalizado el montaje del PCB, se procedió
 a conectar los periféricos y a distribuir los
 componentes dentro del gabinete del tocadiscos.
 
-En la @fig:montaje-interno se observa la disposición
+En las @fig:montaje-interior1 y @fig:montaje-interior2 se observa la disposición
 interna de los componentes del prototipo.
 
 #figure(
-  image("../images/montaje_interno.jpg", width: 80%),
+  image("../images/montaje-interior1.jpg", width: 70%),
   placement: none,
   caption: [
     Distribución interna de los componentes
     y conexionado del prototipo.
   ],
-) <fig:montaje-interno>
+) <fig:montaje-interior1>
+#figure(
+  image("../images/montaje-interior2.jpg", width: 70%),
+  placement: none,
+  caption: [
+    Distribución interna de los componentes
+    y conexionado del prototipo.
+  ],
+) <fig:montaje-interior2>
 
 
 == Ensayos y dificultades de hardware
 
 Durante las primeras etapas del proyecto se realizaron
 pruebas individuales de algunos componentes utilizando
-una placa ESP32, entre ellos la pantalla OLED. Esto
+una placa ESP32, entre ellos la pantalla OLED, motor y lector RFID. Esto
 permitió familiarizarse con los dispositivos y comprobar
 su funcionamiento antes de desarrollar los controladores
 sobre la EDU-CIAA-NXP.
@@ -61,6 +69,8 @@ La mejora obtenida permite atribuir el problema
 inicial al montaje y conexionado sobre protoboard,
 aunque no se realizaron mediciones que permitan
 determinar el aporte individual de cada modificación.
+
+Durante integración al prototipo final, el motor paso a paso 28BYJ-48 original presentó un error en el funcionamiento (deteniéndose de forma intermitente) acompañado de un sobrecalentamiento anormal en el módulo controlador ULN2003. Tras verificar el cableado, se diagnosticó una falla interna en el motor que provocaba un consumo excesivo de corriente, por lo que se procedió a reemplazar la unidad por un motor nuevo, restableciendo su funcionamiento normal.
 
 En la @tab:ensayos-audio se resumen las observaciones
 realizadas durante las pruebas de audio.
@@ -90,12 +100,80 @@ realizadas durante las pruebas de audio.
   ],
 ) <tab:ensayos-audio>
 
+Con el circuito impreso fabricado y ensamblado, se efectuaron mediciones de tensión y verificación de niveles lógicos sobre los distintos bloques del sistema.
+En la @tab:mediciones-electricas se presentan las
+mediciones eléctricas realizadas con un multímetro sobre el PCB final,
+con los valores esperados para cada punto de medición.
+
+#figure(
+  table(
+    columns: (1.6fr, 2fr, 1.6fr, 1.4fr),
+    inset: 5pt,
+    stroke: 0.5pt,
+    align: left + horizon,
+
+    table.header(
+      [*Punto de medición*], [*Condición de ensayo*],
+      [*Valor esperado / criterio*], [*Valor medido*],
+    ),
+
+    [Entrada de 5 V (Jack J1)],
+    [Sistema en reposo (sin reproducción)],
+    [5,0 V ± 5 %],
+    [4,73 V a 4,74 V],
+
+    [Entrada de 5 V (Jack J1)],
+    [Sistema activo (audio, motor y LEDs)],
+    [> 4,60 V],
+    [4,70 V],
+
+    [Riel de 3,3 V (3V3_P1)],
+    [OLED y EEPROM conectados],
+    [3,3 V nominal],
+    [3,26 V],
+
+    [Riel de 3,3 V (3V3_P2)],
+    [Lector RFID MFRC522 conectado],
+    [3,3 V nominal],
+    [3,26 V],
+
+    [Pin TX del DFPlayer],
+    [Comunicación UART en reposo],
+    [> 2,31 V (V#sub[IH] del LPC4337)],
+    [3,375 V],
+
+    [Pin BUSY del DFPlayer],
+    [En silencio / En reproducción],
+    [Nivel alto / Nivel bajo (3,3 V)],
+    [3,376 V / 0,099 V],
+
+    [Cursor del fader (ADC_VOL)],
+    [Mínimo / Centro / Máximo],
+    [0 V a V#sub[DDA] (3,3 V)],
+    [0,03 V / 1,50 V / 2,65 V],
+  ),
+  kind: table,
+  placement: none,
+  caption: [
+    Mediciones eléctricas realizadas sobre el PCB final.
+  ],
+) <tab:mediciones-electricas>
 
 == Ensayos y dificultades de software
 
 El desarrollo del firmware se realizó de manera modular,
 probando los controladores y servicios antes de su
 integración con la máquina de estados principal.
+
+En la @fig:pruebas se observan las primeras pruebas de visualización en la pantalla OLED y luego ya la máquina de estados operando de forma coordinada sobre el lector RFID, el motor paso a paso, la pantalla OLED y la tira de LEDs NeoPixel.
+
+#figure(
+  image("../images/pruebas.jpg", width: 90%),
+  placement: none,
+  caption: [
+    Pruebas de funcionamiento.
+  ],
+) <fig:pruebas>
 
 Una de las primeras dificultades fue la comunicación
 con la pantalla OLED sobre la EDU-CIAA-NXP. Para
@@ -127,6 +205,8 @@ distintas funcionalidades en una única aplicación,
 cuya implementación definitiva se describe en el
 capítulo de diseño de software.
 
+Durante el montaje sobre laa estructura final del tocadiscos, el potenciómetro deslizante quedó fijado en orientación invertida respecto de su polarización eléctrica (entregando la tensión mínima en la posición superior y la máxima en la inferior). Para evitar desmontar y desoldar el componente de la estructura, la lectura del conversor analógico-digital se invirtió por software, logrando que el desplazamiento hacia arriba corresponda al volumen máximo y hacia abajo al mínimo.
+
 
 
 == Validación del sistema final
@@ -151,7 +231,7 @@ comprobaciones funcionales del prototipo.
 
 #figure(
   table(
-    columns: (1.4fr, 3fr, 1.3fr),
+    columns: (1.4fr, 2fr, 2.5fr),
     inset: 5pt,
     stroke: 0.5pt,
     align: left + horizon,
@@ -161,34 +241,34 @@ comprobaciones funcionales del prototipo.
     [Identificación del disco],
     [Reconocimiento del UID y reproducción de
       la pista asociada.],
-    [Pendiente],
+    [Se reconoce con exito el disco y se inicia la reproducción de la pista asociada.],
 
-    [Disco desconocido], [Aviso en pantalla sin iniciar la reproducción.], [Pendiente],
+    [Disco desconocido], [Aviso en pantalla sin iniciar la reproducción.], [Se muestra en pantalla 'disco desconocido' y no se inicia la reproducción.],
 
-    [Retiro del disco], [Detención del audio, del motor y de la iluminación.], [Pendiente],
+    [Retiro del disco], [Detención del audio, del motor y de la iluminación.], [Se detienen el audio, el motor y los LEDs.],
 
-    [Fin de pista], [Detención de los efectos e indicación en pantalla.], [Pendiente],
+    [Fin de pista], [Detención de los efectos e indicación en pantalla.], [Se detienen los efectos y se muestra en pantalla 'pista finalizada'.],
 
     [Control de volumen],
     [Variación del volumen mediante el potenciómetro
       deslizante.],
-    [Pendiente],
+    [El volumen varía en todo el recorrido del cursor],
 
-    [Pausa y reanudación], [Interrupción y continuación de la pista musical.], [Pendiente],
+    [Pausa y reanudación], [Interrupción y continuación de la pista musical.], [Se pausa, se muestra en la pantalla y se reanuda la reproducción de la pista musical al tocar el botón nuevamente.],
 
-    [Motor], [Giro regular durante la reproducción.], [Pendiente],
+    [Motor], [Giro regular durante la reproducción.], [Se mantiene un giro regular durante la reproducción.],
 
-    [Efectos luminosos], [Ejecución de los cinco efectos implementados.], [Pendiente],
+    [Efectos luminosos], [Ejecución de los cinco efectos implementados.], [Cada uno de los 5 discos tiene un efecto luminoso distinto asociado],
 
     [Modo configuración],
     [Asignación de una pista, un color y un efecto
       a un disco no registrado.],
-    [Pendiente],
+    [Se implementa correctamente la asignación de pista, color y efecto a un disco no registrado utilizando tanto los botones como el potenciómetro deslizante.],
 
     [Persistencia],
     [Conservación de los parámetros configurados
       después de apagar y encender el equipo.],
-    [Pendiente],
+    [Se conserva la información de los discos registrados, los colores y efectos asociados.],
   ),
   kind: table,
   placement: none,
@@ -227,12 +307,13 @@ mecánicos y la interfaz con el usuario integrados
 en el gabinete del tocadiscos.
 
 #figure(
-  image("../images/prototipo_final_fig24.jpeg", width: 90%),
+  image("../images/tocadiscos-adelante.jpg", width: 90%),
   placement: none,
   caption: [
     Prototipo final del tocadiscos digital.
   ],
 ) <fig:prototipo-final>
+
 
 En el @ap:videos-demostrativos se incluyen videos
 del funcionamiento integral del sistema y de los

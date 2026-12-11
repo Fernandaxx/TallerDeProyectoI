@@ -99,22 +99,17 @@ parámetros correspondientes a cada operación.
 
 = Videos demostrativos <ap:videos-demostrativos>
 
-== Efectos luminosos
+== Funcionamiento con disco conocido
 
-El siguiente video muestra el funcionamiento de los cinco
-efectos luminosos implementados: _Static_, _Blink_,
-_Breath_, _Chase_ y _Comet_.
+El siguiente video muestra el funcionamiento integral del tocadiscos digital, incluyendo la identificación de discos, la reproducción musical, el movimiento del motor, la iluminación, control de potencia y volumen y la pausa de la reproducción.
 
-*Enlace:* [Pendiente de incorporar.]
+*Enlace:* #link("https://drive.google.com/file/d/1kpn3DBgLu1OKccfNsnSgHvUCwqqudLrb/view?usp=sharing")[Video en funcionamiento]
 
-== Funcionamiento integral del prototipo
+== Funcionamiento con disco desconocido
 
-Demostración del funcionamiento del tocadiscos digital,
-incluyendo la identificación de discos, la reproducción
-musical, el movimiento del motor, la iluminación y el
-modo de configuración.
+El siguiente video muestra el modo configuración cuando se detecta un disco desconocido, donde se puede seleccionar la pista a reproducir, el color y el efecto de la iluminación.
 
-*Enlace:* [Pendiente de incorporar.]
+*Enlace:* #link("https://drive.google.com/file/d/1kFM8dDG9ECxsMEE8E3o7fXh0d-X6SLu5/view?usp=sharing")[Video modo configuración]
 
 #pagebreak()
 = Fabricación y montaje del PCB <ap:fabricacion-pcb>

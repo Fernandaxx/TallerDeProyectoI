@@ -1157,7 +1157,7 @@ En la @fig:controles-prototipo se presenta la interfaz
 física del tocadiscos.
 
 #figure(
-  image("../images/temp.png", width: 85%),
+  image("../images/tocadiscos-superior.jpg", width: 85%),
   placement: none,
   caption: [
     Vista exterior del prototipo e interfaz física
