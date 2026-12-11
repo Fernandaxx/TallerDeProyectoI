@@ -173,7 +173,7 @@
 #bibliography("bibliografia.bib", style: "ieee", title: none)
 
 // APÉNDICES
-#pagebreak()
+#pagebreak()m,
 #set heading(numbering: "A.1.1.", supplement: [Apéndice])
 #counter(heading).update(0)
 #include "typst/9-apendices.typ"

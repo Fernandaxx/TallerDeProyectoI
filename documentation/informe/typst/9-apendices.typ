@@ -600,7 +600,7 @@ integración, validación y documentación del prototipo.
       ),
 
       [Revisión final y preparación de la entrega],
-      [], [], [], [], [], [], [], [], [], [], [], [], [], [], f, p,
+      [], [], [], [], [], [], [], [], [], [], [], [], [], [], f, f,
 
       ..periodo("Hitos de entrega de informes"),
 
@@ -621,7 +621,7 @@ integración, validación y documentación del prototipo.
       ),
       ..fila(
         "Informe final — 11/12/2026",
-        mp,
+        m,
         (15,),
       ),
     )

@@ -364,7 +364,7 @@ El comportamiento general del sistema se implementó mediante una máquina de es
 La función `cambiarEstado` establece el nuevo estado, reinicia su contador temporal y ejecuta las acciones correspondientes al ingreso. Por su parte, `mefActualizar` evalúa periódicamente las condiciones de transición.
 
 #figure(
-  image("../images/diagrama_mef.svg", width: 90%),
+  image("../images/mef_principal.png", width: 84%),
   caption: [
     Máquina de estados principal del reproductor.
   ],
@@ -424,9 +424,9 @@ Se accede a este modo mediante el pulsador de configuración cuando la MEF princ
 La configuración se divide en cinco etapas consecutivas. El pulsador de configuración permite avanzar a la etapa siguiente, mientras que el pulsador de pausa permite retroceder a la anterior. El potenciómetro deslizante se utiliza para modificar el parámetro correspondiente a la etapa activa.
 
 La secuencia de etapas y las condiciones de transición se presentan en la @fig:mef-configuracion.
-
+mef_principal (1)
 #figure(
-  image("../images/mef_configuracion.svg", width: 70%),
+  image("../images/mef_configuracion_horizontal.png", width: 90%),
   placement: none,
   caption: [
     Submáquina de estados del modo configuración.

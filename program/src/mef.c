@@ -193,7 +193,7 @@ void mefActualizar(void)
         switch (configActualizar())
         {
         case CONFIG_CANCELADA:
-            cambiarEstado(MEF_ESPERA);
+            cambiarEstado(MEF_NO_REGISTRADO);
             break;
         case CONFIG_CONFIRMADA:
             if (!guardarConfiguracion()) cambiarEstado(MEF_ERROR);
