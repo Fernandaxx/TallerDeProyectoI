@@ -319,19 +319,16 @@ La suma de las horas registradas por los integrantes
 del grupo da como resultado un total de *XX horas
 de ingeniería*.
 
-// PENDIENTE: completar el total de horas de ingeniería.
-
 La distribución temporal de las actividades realizadas
 se presenta en el @ap:cronograma-final.
 
 
-== Conclusiones generales (puro chamuyo, mejorar)
+== Conclusiones generales
 
 El desarrollo del tocadiscos digital permitió aplicar
 de manera integrada conocimientos adquiridos durante
 la carrera, particularmente en las áreas de
 electrónica, programación y sistemas embebidos.
-
 
 Uno de los aspectos más relevantes de la experiencia
 fue abordar el desarrollo de un sistema completo
@@ -341,13 +338,6 @@ seleccionar componentes y desarrollar el firmware,
 sino también resolver problemas de compatibilidad
 eléctrica, comunicación, temporización e integración
 mecánica.
-
-La realización de ensayos individuales y la posterior
-integración permitieron identificar dificultades
-que no resultaban evidentes durante las primeras
-etapas de diseño, destacando la importancia de
-la experimentación y de la revisión progresiva
-de las soluciones adoptadas.
 
 Asimismo, el trabajo en equipo, la distribución
 de responsabilidades y el uso de herramientas de
@@ -362,16 +352,8 @@ al inicio del proyecto, como la configuración
 de nuevos discos, el almacenamiento persistente
 y los efectos luminosos.
 
-Como posibles mejoras futuras se identifican
-la optimización de las operaciones bloqueantes
-del firmware, la ampliación de las opciones
-de configuración y la realización de mediciones
-temporales más exhaustivas sobre el sistema integrado.
-
 En conclusión, el proyecto permitió adquirir
 experiencia en las distintas etapas de un desarrollo
 de ingeniería, desde la definición de los
 requerimientos hasta la fabricación, programación,
 integración y documentación de un producto final.
-
-#pagebreak()

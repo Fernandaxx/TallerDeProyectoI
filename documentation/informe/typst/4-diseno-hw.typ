@@ -1,11 +1,10 @@
-//#set heading(numbering: "1.1.1.1.")
 = Diseño de hardware
 
 El sistema se organiza alrededor de la EDU-CIAA-NXP, que coordina los periféricos pero no procesa audio: la decodificación de los archivos MP3 la resuelve un módulo dedicado. Sobre la EDU-CIAA se monta una placa de expansión propia (poncho) que distribuye la alimentación, aloja los componentes del circuito y concentra los conectores hacia los elementos que van montados en el gabinete (amplificador, motor, control de volumen, lector RFID, pantalla y tira de LEDs).
 
-El diseño contempla todas las funcionalidades del proyecto. Dentro de ellas se distingue un *núcleo funcional* (lectura RFID, reproducción de audio, pantalla, control de volumen y giro del disco), que conforma el camino crítico del desarrollo y se integra en primer lugar, y un conjunto de *funcionalidades complementarias* (persistencia de las asignaciones, iluminación y botones), que se incorporan sobre ese núcleo. Todas quedan resueltas en el hardware desde esta etapa.
+El diseño contempla todas las funcionalidades del proyecto. Tanto las funciones primarias (lectura RFID, reproducción de audio, pantalla, control de volumen y giro del disco) como las secundarias (persistencia de las asignaciones, iluminación y botones) quedan resueltas en el hardware desde esta etapa.
 
-Este capítulo describe la *versión final* del esquemático y del PCB del poncho, que es la que se fabricó y se ensambló en el prototipo. La @tab:decisiones resume las decisiones de diseño principales y el criterio de cada una; el detalle de cada bloque se desarrolla en las secciones siguientes.
+Este capítulo describe la versión final del esquemático y del PCB del poncho, que es la que se fabricó y se ensambló en el prototipo. La @tab:decisiones resume las decisiones de diseño principales y el criterio de cada una; el detalle de cada bloque se desarrolla en las secciones siguientes.
 
 #figure(
   {
@@ -18,15 +17,15 @@ Este capítulo describe la *versión final* del esquemático y del PCB del ponch
     stroke: 0.5pt,
     align: left + horizon,
     [*Decisión*], [*Criterio*], [*Sección*],
-    [Riel de 5 V externo], [El DFPlayer, el amplificador, el motor y la tira de LEDs necesitan más corriente que la que entregan los pines de la EDU-CIAA; se alimentan desde un cargador de 5 V / 3 A que entra por el poncho.], [@sec:alimentacion],
-    [3,3 V desde los pines de la CIAA], [RFID, OLED y EEPROM consumen 175 mA como máximo; se toman de los pines 3V3 de P1 y P2, en dos redes para repartir la carga entre los dos fusibles de la placa. No se agrega un regulador propio.], [@sec:alimentacion],
-    [Lógica de 3,3 V en todo el sistema], [Los pines de la CIAA no toleran 5 V. El puerto serie y la salida BUSY del DFPlayer trabajan en 3,3 V (medido), por lo que se conectan directo; solo la tira de LEDs necesita adaptar el nivel.], [@sec:interfaces, @sec:neopixel],
-    [Un GND por módulo], [Se conectan cuatro pines de masa de P1 y P2, cerca de cada grupo de periféricos, en lugar de todos (corrección del Avance 1).], [@sec:interfaces],
+    [Riel de 5 V externo], [El DFPlayer, el amplificador, el motor y la tira de LEDs necesitan más corriente que la que entregan los pines de la EDU-CIAA, se alimentan desde un cargador de 5 V / 3 A que entra por el poncho.], [@sec:alimentacion],
+    [3,3 V desde los pines de la CIAA], [RFID, OLED y EEPROM consumen 175 mA como máximo, se toman de los pines 3V3 de P1 y P2, en dos redes para repartir la carga entre los dos fusibles de la placa. No se agrega un regulador propio.], [@sec:alimentacion],
+    [Lógica de 3,3 V en todo el sistema], [Los pines de la CIAA no toleran 5 V. Solo la tira de LEDs necesita adaptar el nivel. El puerto serie y la salida BUSY del DFPlayer trabajan en 3,3 V (medido, por lo que se conectan directo.], [@sec:interfaces, @sec:neopixel],
+    [Un GND por módulo], [Se conectan cuatro pines de masa de P1 y P2, cerca de cada grupo de periféricos, en lugar de todos.], [@sec:interfaces],
     [Sin pull-ups propios en el bus I2C], [La EDU-CIAA ya tiene resistencias de pull-up de 2,2 kΩ en I2C0.], [@sec:interfaces],
-    [Filtro RC y capacitor de acople en la salida de audio], [Un pasa bajos (fc ≈ 15,9 kHz) y un capacitor en serie por canal, entre las salidas DAC y J7: reducen el ruido de alta frecuencia y bloquean la continua antes del potenciómetro del módulo amplificador.], [@sec:cadena-audio],
+    [Filtro RC y capacitor de acople en la salida de audio], [Un pasa bajos (fc ≈ 15,9 kHz) y un capacitor en serie por canal, entre las salidas DAC y J7 reducen el ruido de alta frecuencia y bloquean la continua antes del potenciómetro del módulo amplificador.], [@sec:cadena-audio],
     [Amplificador en el panel], [El módulo PAM8403 se monta en el panel para que su potenciómetro quede accesible y se conecta con un cable estéreo de tres hilos (L, R y masa) soldado a J7.], [@sec:interfaces],
-    [Volumen con potenciómetro lineal al ADC], [La tensión del cursor es proporcional a la posición; el firmware la traduce a los 31 niveles del DFPlayer. Se alimenta desde VDDA para que la lectura quede referida al conversor.], [@sec:interfaces],
-    [Motor manejado directo desde los GPIO], [El ULN2003 conduce con 2,4 V en la entrada, por debajo de los 3,3 V del GPIO; se agregan resistencias de 10 kΩ a masa para el estado de reset.], [@sec:interfaces],
+    [Volumen con potenciómetro lineal al ADC], [La tensión del cursor es proporcional a la posición, el firmware la traduce a los 31 niveles del DFPlayer. Se alimenta desde VDDA para que la lectura quede referida al conversor.], [@sec:interfaces],
+    [Motor manejado directo desde los GPIO], [El ULN2003 conduce con 2,4 V en la entrada, por debajo de los 3,3 V del GPIO. Se agregan resistencias de 10 kΩ a masa para el estado de reset.], [@sec:interfaces],
     [Placa de una capa con plano de masa], [Fabricación por transferencia de tóner y ácido: componentes de inserción, pistas de 1 mm y plano de masa; el poncho tiene el tamaño de la EDU-CIAA y solo se sueldan 44 de los 80 pines de P1 y P2.], [@sec:pcb],
     )
   },
@@ -45,7 +44,7 @@ El poncho se diseña con componentes de inserción (THT), compatibles con la fab
     inset: 5pt,
     stroke: 0.5pt,
     align: left + horizon,
-    [*Componente*], [*Código / modelo*], [*Valor / característica*], [*Formato físico*],
+    [*Componente*], [*Código / modelo*], [*Características*], [*Formato físico*],
     table.cell(colspan: 4)[_Núcleo funcional_],
     [Placa de control], [EDU-CIAA-NXP (LPC4337JBD144)], [Cortex-M4F/M0, lógica 3,3 V], [Placa con tiras P1/P2 de 2 × 20],
     [Lector RFID/NFC], [Módulo RC522 (MFRC522)], [13,56 MHz, SPI, 3,3 V], [Módulo, tira de 8 pines],
@@ -67,7 +66,7 @@ El poncho se diseña con componentes de inserción (THT), compatibles con la fab
 
 == Interfaces eléctricas y conexiones <sec:interfaces>
 
-Los módulos del núcleo funcional utilizan cada uno un periférico distinto del LPC4337 (SPI, I2C, UART, ADC y GPIO para el motor), todos disponibles en los conectores P1 y P2 de la EDU-CIAA, por lo que no compiten entre sí. La asignación completa de pines se resume en la @tab:pines. Se evitaron los pines rotulados para Ethernet y LCD; de los pines del teclado matricial solo se usa T_FIL1, como salida de propósito general, porque el proyecto no utiliza teclado. Algunos GPIO cambiaron respecto del Avance 1 para poder rutear el PCB sin cruces de pistas (ver @sec:pcb).
+Los módulos del núcleo funcional utilizan cada uno un periférico distinto del LPC4337 (SPI, I2C, UART, ADC y GPIO para el motor), todos disponibles en los conectores P1 y P2 de la EDU-CIAA, por lo que no compiten entre sí. La asignación completa de pines se resume en la @tab:pines. Se evitaron los pines rotulados para Ethernet y LCD, de los pines del teclado matricial solo se usa T_FIL1, como salida de propósito general. Algunos GPIO cambiaron respecto del Informe de Avance 1 para poder rutear el PCB sin cruces de pistas (ver @sec:pcb).
 
 #figure(
   table(
@@ -103,7 +102,7 @@ Para representar la EDU-CIAA se utilizó el símbolo de la biblioteca de ponchos
 
 - *3V3 de P1 y de P2:* alimentan los módulos de 3,3 V en dos redes separadas (`3V3_P1` y `3V3_P2`), una por cada fusible de la placa (ver @sec:alimentacion).
 - *5V de P1 y de P2:* no se utilizan, porque el poncho tiene su propio riel de 5 V.
-- *GND:* siguiendo la corrección del Avance 1, no se conectan todos. Se usan tres de P1 (pines 20, 24 y 38) y uno de P2 (pin 19), cerca de los periféricos que los utilizan.
+- *GND:* siguiendo la corrección del Informe de Avance 1, no se conectan todos. Se usan tres de P1 (pines 20, 24 y 38) y uno de P2 (pin 19), cerca de los periféricos que los utilizan.
 - *GNDA y VDDA:* solo se usan para el control de volumen; GNDA no se une a GND en el poncho, porque la placa ya las une a través de una ferrita.
 - *Pines sin uso:* marcados como no conectados.
 
@@ -114,7 +113,7 @@ Para representar la EDU-CIAA se utilizó el símbolo de la biblioteca de ponchos
 
 === Lector RFID (entrada)
 
-Se utiliza el módulo RC522, basado en el MFRC522 de NXP, que lee el identificador (UID) de las etiquetas NFC adheridas a cada disco. En los ensayos se verificó la lectura de etiquetas NTAG, cuyo UID es de 7 bytes. El módulo se comunica por SPI, a través del periférico SSP1 expuesto en P2:
+Se utiliza el módulo RC522, basado en el MFRC522 de NXP, que lee el identificador (UID) de las etiquetas NFC. En los ensayos se verificó la lectura de etiquetas NTAG, cuyo UID es de 7 bytes. El módulo se comunica por SPI, a través del periférico SSP1 expuesto en P2:
 
 - SCK, MOSI y MISO a los pines SPI_SCK, SPI_MOSI y SPI_MISO.
 - SDA (que en modo SPI cumple la función de selección, NSS) a GPIO2.
@@ -122,26 +121,26 @@ Se utiliza el módulo RC522, basado en el MFRC522 de NXP, que lee el identificad
 
 La selección se maneja por GPIO porque el MFRC522 requiere que NSS vuelva a nivel alto entre tramas @nxp_mfrc522. Al encender, los GPIO de la CIAA quedan como entradas con pull-up interno @nxp_lpc43xx, lo que deja el lector deshabilitado y fuera de reset hasta que el firmware los configure, por lo que no se agregan resistencias externas. Las líneas SPI van directas, sin resistencias serie, porque ambos extremos trabajan a 3,3 V.
 
-El lector se conecta por cables a J4, cuyos pines siguen el mismo orden que los de P2 (3V3, MISO, SCK, MOSI, SDA, RST, GND e IRQ, que queda sin conectar); ese orden permitió llevar las pistas en el PCB sin cruzarlas.
+El lector se conecta por cables a J4, cuyos pines siguen el mismo orden que los de P2, lo que permitió llevar las pistas en el PCB sin cruzarlas.
 
 El módulo se alimenta desde `3V3_P2`. Junto al conector se colocan:
 
-- *C5 (10 µF, electrolítico):* el transmisor del MFRC522 consume típicamente 60 mA y hasta 100 mA por pulsos al generar el campo de radiofrecuencia @nxp_mfrc522; el capacitor aporta esos pulsos para que no caiga la tensión que llega desde la CIAA.
+- *C5 (10 µF, electrolítico):* el transmisor del MFRC522 consume típicamente 60 mA y hasta 100 mA por pulsos al generar el campo de radiofrecuencia @nxp_mfrc522, el capacitor aporta esos pulsos para que no caiga la tensión que llega desde la CIAA.
 - *C4 (100 nF):* desacople de alta frecuencia.
 
  #figure(
-   image("../images/sch_rfid.png", width: 60%),
+   image("../images/sch_rfid.png", width: 70%),
    caption: [Esquemático del lector RFID.],
  ) <fig:sch-rfid>
 
 === Pantalla OLED (salida)
 
-Para mostrar el estado del sistema y la canción en reproducción se eligió una pantalla OLED de 1,3 pulgadas y 128 × 64 píxeles con controlador SH1106 @sinowealth_sh1106. No requiere retroiluminación y su resolución alcanza para texto y gráficos simples; en los ensayos se mostró incluso una animación del disco girando junto al título y el artista. Se comunica por I2C en la dirección 0x3C:
+Para mostrar el estado del sistema y la canción en reproducción se eligió una pantalla OLED de 1,3 pulgadas y 128 × 64 píxeles con controlador SH1106 @sinowealth_sh1106. No requiere retroiluminación y su resolución alcanza para texto y gráficos simples. Se comunica por I2C en la dirección 0x3C:
 
 - SDA a I2C_SDA (P1-19).
 - SCL a I2C_SCL (P1-21).
 
-Se alimenta desde `3V3_P1`, por lo que no necesita adaptación de niveles. Junto a su conector se coloca un capacitor de desacople de 100 nF (C3); los capacitores que exige el panel para su convertidor interno ya vienen montados en el módulo @allvision_oled.
+Se alimenta desde `3V3_P1`, por lo que no necesita adaptación de niveles. Junto a su conector se coloca un capacitor de desacople de 100 nF (C3). Los capacitores que exige el panel para su convertidor interno ya vienen montados en el módulo @allvision_oled.
 
  #figure(
    image("../images/sch_oled.png", width: 50%),
@@ -170,10 +169,10 @@ El LPC4337 ya incluye una EEPROM interna de 16 kB @nxp_lpc43xx[p. 2], por lo que
   caption: [Comparación entre la EEPROM interna del LPC4337 y la 24LC256.],
 ) <tab:eeprom>
 
-Los pines I2C0 del LPC4337 son de drenador abierto y necesitan resistencias de pull-up externas @nxp_lpc43xx. La EDU-CIAA ya las trae en la placa: R95 y R97, de 2,2 kΩ a 3,3 V @ciaa_esquematico[hoja 6]. En el Avance 1 se habían agregado otras dos en el poncho; siguiendo la corrección, se quitaron.
+Los pines I2C0 del LPC4337 son de drenador abierto y necesitan resistencias de pull-up externas @nxp_lpc43xx. La EDU-CIAA ya las trae en la placa: R95 y R97, de 2,2 kΩ a 3,3 V @ciaa_esquematico[hoja 6]. En el Avance 1 se habían agregado otras dos en el poncho, siguiendo la corrección, se quitaron.
 
  #figure(
-   image("../images/sch_eeprom.png", width: 45%),
+   image("../images/sch_eeprom.png", width: 55%),
    caption: [Esquemático de la memoria EEPROM.],
  ) <fig:sch-eeprom>
 
@@ -185,12 +184,14 @@ La reproducción la resuelve un DFPlayer Mini (clon MP3-TF-16P), que decodifica 
 - TX del módulo a RS232_RX (P1-23), a través de R2.
 - BUSY a GPIO1.
 
-Aunque el módulo se alimenta con 5 V, su puerto serie trabaja con niveles de 3,3 V @ar0818_dfplayer[p. 9 y p. 12]. Se midieron 3,375 V en su TX en reposo, por encima de los 2,31 V (0,7 × 3,3 V) que la CIAA necesita para leer un nivel alto @nxp_lpc43xx. Por eso la conexión es directa y no se agrega un divisor resistivo en el RX de la CIAA: un divisor bajaría esa tensión y achicaría el margen. R1 y R2 (1 kΩ) limitan la corriente entre los dos pines si una de las placas queda sin alimentación. La salida BUSY indica si hay reproducción en curso; se midieron 0,061 V reproduciendo en un ensayo previo y 0,099 V en el prototipo armado, y 3,376 V en silencio (activa en bajo, lógica de 3,3 V), lo que permite conectarla directamente y detectar el fin de una canción por su flanco ascendente. La hoja de datos del módulo no es consistente sobre la polaridad de BUSY @ar0818_dfplayer[p. 2 y p. 5], por lo que se adoptó el comportamiento medido.
+Aunque el módulo se alimenta con 5 V, su puerto serie trabaja con niveles de 3,3 V @ar0818_dfplayer[p. 9 y p. 12]. Se midieron 3,375 V en su TX en reposo, por encima de los 2,31 V (0,7 × 3,3 V) que la CIAA necesita para leer un nivel alto @nxp_lpc43xx. Por eso la conexión es directa y no se agrega un divisor resistivo en el RX de la CIAA: un divisor bajaría esa tensión y achicaría el margen. R1 y R2 (1 kΩ) limitan la corriente entre los dos pines si una de las placas queda sin alimentación.
 
-El módulo se alimenta desde el riel de 5 V; junto a él se colocan C6 (470 µF), como reserva para sus picos de consumo, y C7 (100 nF) para el desacople. Se enchufa sobre dos tiras de pines hembra, para poder sacarlo sin desoldar. Los pines IO, ADKEY y USB no se utilizan. Las salidas SPK del amplificador interno (mono) se llevan a un conector de respaldo (J5), validado en los ensayos.
+La salida BUSY indica si hay reproducción en curso. Se midieron 0,061 V reproduciendo en un ensayo previo y 0,099 V en el prototipo armado, y 3,376 V en silencio (activa en bajo, lógica de 3,3 V), lo que permite conectarla directamente y detectar el fin de una canción por su flanco ascendente. La hoja de datos del módulo no es consistente sobre la polaridad de BUSY @ar0818_dfplayer[p. 2 y p. 5], por lo que se adoptó el comportamiento medido.
+
+El módulo se alimenta desde el riel de 5 V y junto a él se colocan C6 (470 µF) como reserva para sus picos de consumo, y C7 (100 nF) para el desacople. Se enchufa sobre dos tiras de pines hembra, para poder sacarlo sin desoldar. Los pines IO, ADKEY y USB no se utilizan. Las salidas SPK del amplificador interno (mono) se llevan a un conector de respaldo (J5), validado en los ensayos.
 
  #figure(
-   image("../images/sch_dfplayer.png", width: 75%),
+   image("../images/sch_dfplayer.png", width: 90%),
    caption: [Esquemático del reproductor DFPlayer.],
  ) <fig:sch-dfplayer>
 
@@ -400,7 +401,7 @@ El PCB del poncho se diseñó en KiCad @kicad a partir del esquemático. La plac
 
 === Normas y reglas de diseño
 
-La placa es de *una sola capa*: todo el cobre está del lado inferior y los componentes van del lado superior. Por eso no hay vías ni pistas cruzadas, y tampoco serigrafía. Las reglas que se cargaron en KiCad, para que el verificador de reglas de diseño (DRC) avise si alguna no se cumple, se resumen en la @tab:pcb-reglas.
+La placa es de una sola capa, todo el cobre está del lado inferior y los componentes van del lado superior. Por eso no hay vías ni pistas cruzadas, y tampoco serigrafía. Las reglas que se cargaron en KiCad, para que el verificador de reglas de diseño (DRC) avise si alguna no se cumple, se resumen en la @tab:pcb-reglas.
 
 #figure(
   table(
@@ -461,14 +462,13 @@ Como la placa es de una sola capa, no se hace serigrafía del lado de los compon
 El esquemático pasa el verificador de reglas eléctricas (ERC) sin errores, y el PCB pasa el DRC sin errores y sin conexiones pendientes. Antes de fabricar la placa se imprimió la capa de cobre en escala 1:1 para comprobar sobre papel que los componentes reales y la EDU-CIAA coincidieran con los pads. La versión que se fabricó es la última guardada del archivo de KiCad, que es la que está en el repositorio.
 
  #figure(
-   image("../images/pcb_bottom.png", width: 62%),
+   image("../images/pcb_bottom.png", width: 57%),
    caption: [Capa de cobre del PCB (vista desde el lado de los componentes).],
  ) <fig:pcb-cobre>
 
 == Diseño mecánico del prototipo
 
 El prototipo se construyó como un gabinete con aspecto de tocadiscos:
-
 
 - *Cara superior:* pantalla OLED, control deslizante de volumen y módulo amplificador con su perilla accesible, zona de apoyo del disco, con el lector RFID debajo. El disco lleva adherida una etiqueta NFC y se acopla al eje del motor para girar durante la reproducción; debe ser liviano por el bajo torque del 28BYJ-48.
 - *Interior:* la EDU-CIAA con el poncho encima. El poncho se enchufa en P1 y P2 mediante las tiras de pines. El módulo ULN2003 va junto al motor y la tira de LEDs en el gabinete; ambos se conectan al poncho por cables.

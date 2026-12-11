@@ -72,34 +72,6 @@ determinar el aporte individual de cada modificación.
 
 Durante integración al prototipo final, el motor paso a paso 28BYJ-48 original presentó un error en el funcionamiento (deteniéndose de forma intermitente) acompañado de un sobrecalentamiento anormal en el módulo controlador ULN2003. Tras verificar el cableado, se diagnosticó una falla interna en el motor que provocaba un consumo excesivo de corriente, por lo que se procedió a reemplazar la unidad por un motor nuevo, restableciendo su funcionamiento normal.
 
-En la @tab:ensayos-audio se resumen las observaciones
-realizadas durante las pruebas de audio.
-
-#figure(
-  table(
-    columns: (1.4fr, 2.2fr, 2.4fr),
-    inset: 5pt,
-    stroke: 0.5pt,
-    align: left + horizon,
-
-    table.header([*Montaje*], [*Problema observado*], [*Resultado*]),
-
-    [Protoboard], [Presencia de ruido audible en los parlantes.], [Reproducción musical con interferencias.],
-
-    [Conexión sin masa de señal], [Ausencia de sonido.], [Se incorporó la referencia de masa común.],
-
-    [PCB y cableado definitivo],
-    [No se percibe el ruido observado inicialmente.],
-    [Reproducción musical satisfactoria.],
-  ),
-  kind: table,
-  placement: none,
-  caption: [
-    Resultados cualitativos de los ensayos
-    de la cadena de audio.
-  ],
-) <tab:ensayos-audio>
-
 Con el circuito impreso fabricado y ensamblado, se efectuaron mediciones de tensión y verificación de niveles lógicos sobre los distintos bloques del sistema.
 En la @tab:mediciones-electricas se presentan las
 mediciones eléctricas realizadas con un multímetro sobre el PCB final,
@@ -187,7 +159,7 @@ Durante la integración también fue necesario revisar
 la correspondencia entre las conexiones del PCB y
 las asignaciones de GPIO del firmware, particularmente
 las señales del motor, el lector RFID y la entrada
-BUSY del reproductor de audio.
+BUSY del reproductor de audio. Ya que se cambiaron los pines de conexión respecto de la versión inicial para facilitar el trazado de las pistas.
 
 Otro aspecto que requirió especial atención fue la
 coordinación temporal de los periféricos. Se separó
@@ -205,9 +177,7 @@ distintas funcionalidades en una única aplicación,
 cuya implementación definitiva se describe en el
 capítulo de diseño de software.
 
-Durante el montaje sobre laa estructura final del tocadiscos, el potenciómetro deslizante quedó fijado en orientación invertida respecto de su polarización eléctrica (entregando la tensión mínima en la posición superior y la máxima en la inferior). Para evitar desmontar y desoldar el componente de la estructura, la lectura del conversor analógico-digital se invirtió por software, logrando que el desplazamiento hacia arriba corresponda al volumen máximo y hacia abajo al mínimo.
-
-
+Durante el montaje sobre la estructura final del tocadiscos, el potenciómetro deslizante quedó fijado en orientación invertida respecto de su polarización eléctrica (entregando la tensión mínima en la posición superior y la máxima en la inferior). Para evitar desmontar y desoldar el componente de la estructura, la lectura del conversor analógico-digital se invirtió por software, logrando que el desplazamiento hacia arriba corresponda al volumen máximo y hacia abajo al mínimo.
 
 == Validación del sistema final
 
@@ -223,11 +193,6 @@ de las asociaciones almacenadas en la memoria EEPROM.
 
 En la @tab:validacion-final se presentan las
 comprobaciones funcionales del prototipo.
-
-
-// Completar la última columna con los resultados
-// efectivamente observados sobre el prototipo final.
-// Indicar si hubo fallas, limitaciones o casos particulares.
 
 #figure(
   table(
@@ -317,5 +282,3 @@ en el gabinete del tocadiscos.
 
 En el @ap:videos-demostrativos se incluyen videos
 del funcionamiento integral del sistema tanto con un disco conocido como uno desconocido.
-
-#pagebreak()

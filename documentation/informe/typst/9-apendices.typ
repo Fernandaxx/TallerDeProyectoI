@@ -433,23 +433,13 @@ en el directorio `documentation/`.
 
 #pagebreak(weak: true)
 
-= Cronograma final (REVISAR) <ap:cronograma-final>
+= Cronograma final <ap:cronograma-final>
 
 En la @tab:cronograma-final se presenta la distribución
 temporal de las actividades realizadas a lo largo del
 proyecto, desde su inicio hasta la instancia final de
 integración, validación y documentación del prototipo.
 
-Se conservan las etapas y el código de colores utilizados
-en los cronogramas anteriores, actualizando los períodos
-de ejecución de las tareas y contemplando la entrega
-final prevista para el 11 de diciembre de 2026.
-
-
-
-
-
-// PENDIENTE: confirmar la entrega final y actualizar las marcas de cierre.
 #let e = table.cell(fill: rgb("#b6d7a8"))[]
 #let v = table.cell(fill: rgb("#a2c4c9"))[]
 #let d = table.cell(fill: rgb("#ffe599"))[]
@@ -656,9 +646,8 @@ final prevista para el 11 de diciembre de 2026.
   #box(fill: rgb("#f9cb9c"), width: 0.7em, height: 0.7em)
   Desarrollo de firmware ·
   #box(fill: rgb("#b4a7d6"), width: 0.7em, height: 0.7em)
-  Integración y documentación. \
-  ◆ Entrega realizada · ◇ Entrega prevista ·
-  ○ Actividad prevista.
+  Integración y documentación.
+  ◆ Entrega
 ]
 
 El cronograma refleja la ejecución simultánea de distintas
@@ -731,7 +720,7 @@ fabricación, integración, ensayos o documentación final.
         - Integración del reproductor, los botones y el fader; correcciones de inicialización y fin de pista.
         - Implementación del modo configuración, los cinco efectos luminosos, la pausa y los ajustes finales del volumen.
       ],
-      [9+25 + ?h],
+      [45h],
 
       [Seijo, Gerónimo],
       [
