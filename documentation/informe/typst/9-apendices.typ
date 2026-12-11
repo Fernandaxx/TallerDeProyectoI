@@ -110,7 +110,7 @@ El esquemático completo del poncho se realizó en KiCad @kicad. Para el DFPlaye
 
 = PCB del poncho
 
-En este apéndice se muestran las dos caras del PCB y una vista 3D preliminar, generadas con KiCad @kicad. La cara superior (TOP) indica la ubicación de cada componente, y la cara inferior (BOTTOM) muestra el cobre. Los criterios de diseño se explican en la @sec:pcb.
+En este apéndice se muestran las dos caras del PCB y una vista 3D, generadas con KiCad @kicad. La cara superior (TOP) indica la ubicación de cada componente, y la cara inferior (BOTTOM) muestra el cobre. Los criterios de diseño se explican en la @sec:pcb.
 
 #figure(
   image("../images/pcb_top.png", width: 62%),
@@ -118,13 +118,13 @@ En este apéndice se muestran las dos caras del PCB y una vista 3D preliminar, g
 ) <fig:pcb-top>
 
 #figure(
-  image("../images/pcb_bottom.png", width: 62%),
+  rotate(-90deg, reflow: true, image("../images/pcb_bottom.png", height: 15cm)),
   caption: [Cara inferior (BOTTOM): capa de cobre, vista desde el lado de los componentes.],
 ) <fig:pcb-bottom>
 
 #figure(
-  image("../images/pcb_3d.png", width: 80%),
-  caption: [Vista 3D preliminar del poncho. Algunos componentes (DFPlayer y tiras de pines de P1 y P2) no tienen modelo 3D y solo se ven sus pads.],
+  image("../images/pcb_3d.png", width: 65%),
+  caption: [Vista 3D del poncho. Algunos componentes (DFPlayer y tiras de pines de P1 y P2) no tienen modelo 3D y solo se ven sus pads.],
 ) <fig:pcb-3d>
 
 #pagebreak(weak: true)
@@ -349,7 +349,7 @@ En la @tab:protocolos-sistema se resumen las interfaces utilizadas. Los detalles
     [Etiquetas RFID/NFC],
     [Comunicación inalámbrica a 13,56 MHz; detección, anticolisión y selección de etiquetas.],
 
-    [I²C], [OLED y EEPROM], [Bus compartido a 100 kHz; direcciones `0x3C` y `0x50`, respectivamente.],
+    [I2C], [OLED y EEPROM], [Bus compartido a 100 kHz; direcciones `0x3C` y `0x50`, respectivamente.],
     [UART], [DFPlayer], [Comunicación serie asíncrona a 9600 baudios.],
     [WS2812B], [NeoPixel], [Una línea de datos, codificación por duración de pulsos y 24 bits por LED en orden GRB.],
   ),
@@ -428,7 +428,6 @@ La documentación recopilada puede consultarse desde el
 #link("https://github.com/Fernandaxx/TallerDeProyectoI")[repositorio del proyecto],
 en el directorio `documentation/`.
 
-// PENDIENTE: verificar que estén todas las hojas de datos en GitHub y agregar
 
 
 #pagebreak(weak: true)
@@ -659,7 +658,7 @@ de anticipar la presentación final a diciembre de 2026.
 
 #pagebreak(weak: true)
 
-= División de tareas del grupo (Agreguen sus horas y modifiquen lo que quieran, agg total) <ap:division-tareas>
+= División de tareas del grupo <ap:division-tareas>
 
 La @tab-tareas presenta las responsabilidades principales y los aportes de cada integrante. El grupo colaboró en los informes, la integración y los ensayos, y en tareas de apoyo a los demás.
 
@@ -699,13 +698,13 @@ fabricación, integración, ensayos o documentación final.
         - Implementación inicial del control de volumen con el fader y el ADC, incluyendo filtrado y conversión de la lectura.
         - Colaboración en la integración y las pruebas, y en la documentación de drivers y servicios.
       ],
-      [9+ 23 + ? h],
+      [47 h],
 
       [Avila, Fernanda],
       [
         *Fabricación del PCB y sistema de audio:*
         - Fabricación física de la placa de circuito impreso.
-        - Desarrollo del driver del DFPlayer
+        - Desarrollo del driver del DFPlayer.
         - Ensayos de audio con el PAM8403 y los parlantes; colaboración en la resolución del ruido y en el cableado definitivo.
 
       ],
@@ -720,7 +719,7 @@ fabricación, integración, ensayos o documentación final.
         - Integración del reproductor, los botones y el fader; correcciones de inicialización y fin de pista.
         - Implementación del modo configuración, los cinco efectos luminosos, la pausa y los ajustes finales del volumen.
       ],
-      [45h],
+      [45 h],
 
       [Seijo, Gerónimo],
       [
@@ -731,7 +730,7 @@ fabricación, integración, ensayos o documentación final.
         - Revisión del diseño a partir de las devoluciones de la cátedra.
         - Documentación del hardware, lista de materiales, bibliografía y registro de mediciones del prototipo.
       ],
-      [12 +28 + ? h],
+      [45 h],
 
       table.cell(colspan: 3, fill: rgb("#eeeeee"))[
         *Tareas compartidas por todo el grupo*
@@ -739,7 +738,7 @@ fabricación, integración, ensayos o documentación final.
       table.cell(colspan: 3)[
         Elaboración, revisión y corrección de los informes; análisis y discusión de las decisiones de diseño; pruebas de componentes; integración del hardware, el firmware y las piezas impresas; ensayos del prototipo; resolución de problemas y colaboración en tareas de los demás integrantes.
       ],
-      table.cell(colspan: 2)[*Total de horas registradas*], [*x h*],
+      table.cell(colspan: 2)[*Total de horas registradas*], [*177 h*],
     )
   },
   caption: [Responsabilidades principales, colaboración del grupo y horas registradas.],
@@ -844,12 +843,12 @@ su número.
 
 El siguiente video muestra el funcionamiento integral del tocadiscos digital, incluyendo la identificación de discos, la reproducción musical, el movimiento del motor, la iluminación, control de potencia y volumen y la pausa de la reproducción.
 
-*Enlace:* #link("https://drive.google.com/file/d/1kpn3DBgLu1OKccfNsnSgHvUCwqqudLrb/view?usp=sharing")[Video en funcionamiento]
+*Enlace:* #link("https://drive.google.com/file/d/1kFM8dDG9ECxsMEE8E3o7fXh0d-X6SLu5/view?usp=sharing")[Video en funcionamiento]
 
 == Funcionamiento con disco desconocido
 
 El siguiente video muestra el modo configuración cuando se detecta un disco desconocido, donde se puede seleccionar la pista a reproducir, el color y el efecto de la iluminación.
 
-*Enlace:* #link("https://drive.google.com/file/d/1kFM8dDG9ECxsMEE8E3o7fXh0d-X6SLu5/view?usp=sharing")[Video modo configuración]
+*Enlace:* #link("https://drive.google.com/file/d/1kpn3DBgLu1OKccfNsnSgHvUCwqqudLrb/view?usp=sharing")[Video modo configuración]
 
 

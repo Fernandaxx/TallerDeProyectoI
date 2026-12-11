@@ -316,7 +316,7 @@ por cada integrante, las tareas compartidas y las horas
 de dedicación individual.
 
 La suma de las horas registradas por los integrantes
-del grupo da como resultado un total de *XX horas
+del grupo da como resultado un total de *177 horas
 de ingeniería*.
 
 La distribución temporal de las actividades realizadas

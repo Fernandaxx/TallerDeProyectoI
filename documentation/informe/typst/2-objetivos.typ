@@ -23,11 +23,11 @@ El objetivo general del proyecto es desarrollar un prototipo funcional de reprod
 
 == Descripción técnico-conceptual
 
-El sistema se organiza en torno a la placa EDU-CIAA-NXP @ciaa_esquematico, @pernia_pinout, que coordina todos los módulos. El lector RFID/NFC MFRC522 @nxp_mfrc522 se comunica por SPI, la pantalla OLED @allvision_oled, @sinowealth_sh1106 por I²C y el reproductor DFPlayer Mini @dfrobot_dfplayer por UART. El DFPlayer Mini procesa el audio; la EDU-CIAA se ocupa del resto. La @fig-bloques muestra el diagrama en bloques del sistema.
+El sistema se organiza en torno a la placa EDU-CIAA-NXP @ciaa_esquematico, @pernia_pinout, que coordina todos los módulos. El lector RFID/NFC MFRC522 @nxp_mfrc522 se comunica por SPI, la pantalla OLED @allvision_oled, @sinowealth_sh1106 por I2C y el reproductor DFPlayer Mini @dfrobot_dfplayer por UART. El DFPlayer Mini procesa el audio; la EDU-CIAA se ocupa del resto. La @fig-bloques muestra el diagrama en bloques del sistema.
 
 Cuando el usuario apoya un disco, el lector obtiene el identificador de su etiqueta y la EDU-CIAA busca la canción asociada. Luego le ordena al DFPlayer Mini que reproduzca el archivo guardado en la tarjeta microSD. El audio pasa por el amplificador PAM8403 @diodes_pam8403 y llega a los parlantes. Mientras tanto, la pantalla muestra el estado de la reproducción y el motor paso a paso 28BYJ-48 @kiatronics_28byj48, con su controlador ULN2003 @st_uln2003, hace girar el disco. El volumen se regula con un potenciómetro deslizante leído por el conversor analógico-digital de la EDU-CIAA.
 
-Para los objetivos secundarios se agrega una EEPROM externa 24LC256 @microchip_24lc256, que comparte el bus I²C con la pantalla. También se suma una tira de LEDs NeoPixel (WS2812B) @worldsemi_ws2812b, conectada a un pin GPIO, para generar las secuencias de luces.
+Para los objetivos secundarios se agrega una EEPROM externa 24LC256 @microchip_24lc256, que comparte el bus I2C con la pantalla. También se suma una tira de LEDs NeoPixel (WS2812B) @worldsemi_ws2812b, conectada a un pin GPIO, para generar las secuencias de luces.
 
 #figure(
   image("../images/DiagramaBloquesAct.png", width: 95%),

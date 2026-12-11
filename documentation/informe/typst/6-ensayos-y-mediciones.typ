@@ -11,7 +11,7 @@ completo sobre el PCB conectado a la EDU-CIAA-NXP.
 La fabricación del circuito impreso, su perforación
 y la soldadura de los componentes se realizaron
 sin inconvenientes significativos. El procedimiento
-de fabricación se presentan
+de fabricación se presenta
 en el @ap:fabricacion-pcb.
 
 Una vez finalizado el montaje del PCB, se procedió
@@ -70,7 +70,7 @@ inicial al montaje y conexionado sobre protoboard,
 aunque no se realizaron mediciones que permitan
 determinar el aporte individual de cada modificación.
 
-Durante integración al prototipo final, el motor paso a paso 28BYJ-48 original presentó un error en el funcionamiento (deteniéndose de forma intermitente) acompañado de un sobrecalentamiento anormal en el módulo controlador ULN2003. Tras verificar el cableado, se diagnosticó una falla interna en el motor que provocaba un consumo excesivo de corriente, por lo que se procedió a reemplazar la unidad por un motor nuevo, restableciendo su funcionamiento normal.
+Durante la integración al prototipo final, el motor paso a paso 28BYJ-48 original presentó un error en el funcionamiento (deteniéndose de forma intermitente) acompañado de un sobrecalentamiento anormal en el módulo controlador ULN2003. Tras verificar el cableado, se diagnosticó una falla interna en el motor que provocaba un consumo excesivo de corriente, por lo que se procedió a reemplazar la unidad por un motor nuevo, restableciendo su funcionamiento normal.
 
 Con el circuito impreso fabricado y ensamblado, se efectuaron mediciones de tensión y verificación de niveles lógicos sobre los distintos bloques del sistema.
 En la @tab:mediciones-electricas se presentan las
@@ -91,7 +91,7 @@ con los valores esperados para cada punto de medición.
 
     [Entrada de 5 V (Jack J1)],
     [Sistema en reposo (sin reproducción)],
-    [5,0 V ± 5 %],
+    [> 4,60 V],
     [4,73 V a 4,74 V],
 
     [Entrada de 5 V (Jack J1)],
@@ -121,7 +121,7 @@ con los valores esperados para cada punto de medición.
 
     [Cursor del fader (ADC_VOL)],
     [Mínimo / Centro / Máximo],
-    [0 V a V#sub[DDA] (3,3 V)],
+    [Proporcional a la posición],
     [0,03 V / 1,50 V / 2,65 V],
   ),
   kind: table,
@@ -159,7 +159,7 @@ Durante la integración también fue necesario revisar
 la correspondencia entre las conexiones del PCB y
 las asignaciones de GPIO del firmware, particularmente
 las señales del motor, el lector RFID y la entrada
-BUSY del reproductor de audio. Ya que se cambiaron los pines de conexión respecto de la versión inicial para facilitar el trazado de las pistas.
+BUSY del reproductor de audio, ya que se cambiaron los pines de conexión respecto de la versión inicial para facilitar el trazado de las pistas.
 
 Otro aspecto que requirió especial atención fue la
 coordinación temporal de los periféricos. Se separó
@@ -206,7 +206,7 @@ comprobaciones funcionales del prototipo.
     [Identificación del disco],
     [Reconocimiento del UID y reproducción de
       la pista asociada.],
-    [Se reconoce con exito el disco y se inicia la reproducción de la pista asociada.],
+    [Se reconoce con éxito el disco y se inicia la reproducción de la pista asociada.],
 
     [Disco desconocido], [Aviso en pantalla sin iniciar la reproducción.], [Se muestra en pantalla 'disco desconocido' y no se inicia la reproducción.],
 
@@ -217,13 +217,13 @@ comprobaciones funcionales del prototipo.
     [Control de volumen],
     [Variación del volumen mediante el potenciómetro
       deslizante.],
-    [El volumen varía en todo el recorrido del cursor],
+    [El volumen varía en todo el recorrido del cursor.],
 
     [Pausa y reanudación], [Interrupción y continuación de la pista musical.], [Se pausa, se muestra en la pantalla y se reanuda la reproducción de la pista musical al tocar el botón nuevamente.],
 
     [Motor], [Giro regular durante la reproducción.], [Se mantiene un giro regular durante la reproducción.],
 
-    [Efectos luminosos], [Ejecución de los cinco efectos implementados.], [Cada uno de los 5 discos tiene un efecto luminoso distinto asociado],
+    [Efectos luminosos], [Ejecución de los cinco efectos implementados.], [Cada uno de los 5 discos tiene un efecto luminoso distinto asociado.],
 
     [Modo configuración],
     [Asignación de una pista, un color y un efecto

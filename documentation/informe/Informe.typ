@@ -112,7 +112,7 @@
 #align(center)[
   #text(size: 11pt)[
     Universidad Nacional de La Plata \
-    11 de Diciembre de 2026
+    11 de diciembre de 2026
   ]
 ]
 
@@ -129,7 +129,7 @@
       align: (left, right),
       [
         *E0306 Taller de Proyecto I* \
-        Tocadisco RFID/NFC
+        Tocadiscos RFID/NFC
       ],
       [Año 2026],
     )

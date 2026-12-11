@@ -2,7 +2,7 @@
 
 El sistema se organiza alrededor de la EDU-CIAA-NXP, que coordina los periféricos pero no procesa audio: la decodificación de los archivos MP3 la resuelve un módulo dedicado. Sobre la EDU-CIAA se monta una placa de expansión propia (poncho) que distribuye la alimentación, aloja los componentes del circuito y concentra los conectores hacia los elementos que van montados en el gabinete (amplificador, motor, control de volumen, lector RFID, pantalla y tira de LEDs).
 
-El diseño contempla todas las funcionalidades del proyecto. Tanto las funciones primarias (lectura RFID, reproducción de audio, pantalla, control de volumen y giro del disco) como las secundarias (persistencia de las asignaciones, iluminación y botones) quedan resueltas en el hardware desde esta etapa.
+El diseño contempla todas las funcionalidades del proyecto. Tanto las funciones primarias (lectura RFID, reproducción de audio, pantalla, control de volumen y giro del disco) como las secundarias (persistencia de las asignaciones, iluminación y botones) quedan resueltas en el hardware.
 
 Este capítulo describe la versión final del esquemático y del PCB del poncho, que es la que se fabricó y se ensambló en el prototipo. La @tab:decisiones resume las decisiones de diseño principales y el criterio de cada una; el detalle de cada bloque se desarrolla en las secciones siguientes.
 
@@ -19,7 +19,7 @@ Este capítulo describe la versión final del esquemático y del PCB del poncho,
     [*Decisión*], [*Criterio*], [*Sección*],
     [Riel de 5 V externo], [El DFPlayer, el amplificador, el motor y la tira de LEDs necesitan más corriente que la que entregan los pines de la EDU-CIAA, se alimentan desde un cargador de 5 V / 3 A que entra por el poncho.], [@sec:alimentacion],
     [3,3 V desde los pines de la CIAA], [RFID, OLED y EEPROM consumen 175 mA como máximo, se toman de los pines 3V3 de P1 y P2, en dos redes para repartir la carga entre los dos fusibles de la placa. No se agrega un regulador propio.], [@sec:alimentacion],
-    [Lógica de 3,3 V en todo el sistema], [Los pines de la CIAA no toleran 5 V. Solo la tira de LEDs necesita adaptar el nivel. El puerto serie y la salida BUSY del DFPlayer trabajan en 3,3 V (medido, por lo que se conectan directo.], [@sec:interfaces, @sec:neopixel],
+    [Lógica de 3,3 V en todo el sistema], [Los pines de la CIAA no toleran 5 V. Solo la tira de LEDs necesita adaptar el nivel. El puerto serie y la salida BUSY del DFPlayer trabajan en 3,3 V (medido, por lo que se conectan directo).], [@sec:interfaces, @sec:neopixel],
     [Un GND por módulo], [Se conectan cuatro pines de masa de P1 y P2, cerca de cada grupo de periféricos, en lugar de todos.], [@sec:interfaces],
     [Sin pull-ups propios en el bus I2C], [La EDU-CIAA ya tiene resistencias de pull-up de 2,2 kΩ en I2C0.], [@sec:interfaces],
     [Filtro RC y capacitor de acople en la salida de audio], [Un pasa bajos (fc ≈ 15,9 kHz) y un capacitor en serie por canal, entre las salidas DAC y J7 reducen el ruido de alta frecuencia y bloquean la continua antes del potenciómetro del módulo amplificador.], [@sec:cadena-audio],
@@ -32,7 +32,7 @@ Este capítulo describe la versión final del esquemático y del PCB del poncho,
   caption: [Decisiones de diseño principales.],
 ) <tab:decisiones>
 
-== Componentes a utilizar
+== Componentes utilizados
 
 En la @tab:modulos se resumen los módulos y componentes principales. La justificación de cada componente pasivo se desarrolla junto al módulo al que pertenece, en la @sec:interfaces. La lista completa de materiales, con el encapsulado de cada componente y la huella que le corresponde en el PCB, se encuentra en la @tab:bom del Apéndice A.
 
@@ -59,7 +59,7 @@ El poncho se diseña con componentes de inserción (THT), compatibles con la fab
     [EEPROM], [24LC256-I/P (Microchip)], [256 kbit, I2C (0x50)], [DIP-8],
     [Tira de LEDs], [WS2812B], [22 LEDs direccionables, 5 V], [Tira con conector de 3 hilos],
     [Adaptador de nivel], [2N7000], [MOSFET N], [TO-92],
-    [Botones], [Pulsadores (a definir)], [Dos entradas], [Panel, por cable a J12],
+    [Botones], [Pulsadores normalmente abiertos], [Pausa y configuración], [Panel, por cable a J12],
   ),
   caption: [Módulos y componentes principales.],
 ) <tab:modulos>
@@ -220,7 +220,7 @@ El audio recorre las etapas de la @tab:cadena, desde el archivo en la microSD ha
 
 Un DAC convencional mantiene cada muestra durante un período, por lo que su salida es escalonada y contiene, además del audio, réplicas del espectro (imágenes) alrededor de $f_s$ y de sus múltiplos. Recuperar solo la señal original, o reconstruirla, requiere un filtro pasa bajos que deje pasar el audio y atenúe esas imágenes. El módulo no documenta la frecuencia interna de su DAC ni si sobremuestrea @ar0818_dfplayer, por lo que no se puede calcular con certeza dónde caen esas imágenes. El filtro RC de primer orden que se agregó en el poncho es una versión simple de ese filtro: atenúa 3 dB en 15,9 kHz, 9,4 dB en 44,1 kHz y 24 dB en los 260 kHz a los que conmuta el amplificador, valores calculados con la expresión del filtro (ver @sec:interfaces). Por ser de primer orden la atenuación crece de forma gradual, de modo que es un compromiso entre perder agudos y reducir el ruido.
 
-El volumen se controla en dos lugares: de forma digital en el DFPlayer, ajustable en 30 niveles @ar0818_dfplayer[p. 1] (el firmware usa valores de 0 a 30), y de forma analógica con el potenciómetro del módulo amplificador, cuya ganancia es fija.
+El volumen se controla en dos lugares: de forma digital en el DFPlayer, ajustable en 30 niveles según la hoja de datos @ar0818_dfplayer[p. 1] (el comando de volumen acepta valores de 0 a 30, que el firmware usa completos), y de forma analógica con el potenciómetro del módulo amplificador, cuya ganancia es fija.
 
 === Amplificador y parlantes (salida de audio)
 
@@ -231,7 +231,7 @@ Para el sonido estéreo se utiliza un módulo amplificador clase D PAM8403, que 
 
 Siguiendo la corrección del Avance 1, entre cada salida DAC del DFPlayer y J7 se agregó un filtro pasa bajos RC: R3 (1 kΩ) con C14 (10 nF) en el canal izquierdo, y R4 con C17 en el derecho. Su frecuencia de corte es:
 
-$ f_c = 1 / (2 pi R C) = 1 / (2 pi dot 1 "kΩ" dot 10 "nF") approx 15.9 "kHz" $
+$ f_c = 1 / (2 pi R C) = 1 / (2 pi dot 1 "kΩ" dot 10 "nF") approx 15","9 "kHz" $
 
 El valor de $f_c$ se eligió dentro del rango de 15 a 20 kHz, que cubre casi todo el rango audible. Con R = 1 kΩ, la atenuación es de 1,4 dB a 10 kHz, 3 dB a 15,9 kHz, 4,1 dB a 20 kHz y 24 dB a los 260 kHz de conmutación del amplificador @diodes_pam8403[p. 4]; los valores se calcularon con la expresión de un filtro de primer orden. La resistencia de 1 kΩ es mucho menor que la carga que ve el filtro: el potenciómetro del módulo, de unos 50 kΩ medidos con tester, y la resistencia de entrada mínima del PAM8403, de 18 kΩ @diodes_pam8403[p. 7]. El divisor que forma con ellas hace perder entre 0,17 dB (50 kΩ) y 0,47 dB (18 kΩ), una atenuación que no se percibe.
 
@@ -260,7 +260,7 @@ El volumen se controla con un potenciómetro deslizante de 10 kΩ montado en el 
 - Cursor a CH1 del ADC (P1-13).
 - Extremo bajo a GNDA (P1-18).
 
-Se alimenta desde la alimentación analógica de la CIAA, para que la lectura quede referida a la misma tensión que usa el conversor. Los pines del ADC no toleran 5 V @nxp_lpc43xx, por lo que el potenciómetro nunca debe conectarse al riel de 5 V. Entre el cursor y GNDA se coloca C13 (100 nF), que reduce el ruido que capta el cable. Con el prototipo armado, la tensión del cursor medida fue de 0,03 V con el fader al mínimo, 1,5 V al centro y 2,65 V al máximo, es decir, proporcional a la posición. La resistencia de la fuente que ve el ADC es, como máximo, la de las dos mitades del potenciómetro en paralelo: 5 kΩ ∥ 5 kΩ = 2,5 kΩ con el cursor al centro, más los 1,2 kΩ que la EDU-CIAA coloca en serie en cada entrada del ADC @ciaa_esquematico[hoja 4]. Es un valor bajo para el conversor, cuyo fabricante limita la resistencia de la fuente según la frecuencia de su reloj y la capacidad de su capacitor de muestreo, de 2 pF @nxp_lpc43xx[p. 133].
+Se alimenta desde la alimentación analógica de la CIAA, para que la lectura quede referida a la misma tensión que usa el conversor. Los pines del ADC no toleran 5 V @nxp_lpc43xx, por lo que el potenciómetro nunca debe conectarse al riel de 5 V. Entre el cursor y GNDA se coloca C13 (100 nF), que reduce el ruido que capta el cable. Con el prototipo armado, la tensión del cursor medida fue de 0,03 V con el fader al mínimo, 1,5 V al centro y 2,65 V al máximo, es decir, proporcional a la posición (ver @tab:mediciones-electricas). La resistencia de la fuente que ve el ADC es, como máximo, la de las dos mitades del potenciómetro en paralelo: 5 kΩ ∥ 5 kΩ = 2,5 kΩ con el cursor al centro, más los 1,2 kΩ que la EDU-CIAA coloca en serie en cada entrada del ADC @ciaa_esquematico[hoja 4]. Es un valor bajo para el conversor, cuyo fabricante limita la resistencia de la fuente según la frecuencia de su reloj y la capacidad de su capacitor de muestreo, de 2 pF @nxp_lpc43xx[p. 133].
 
  #figure(
    image("../images/sch_fader.png", width: 50%),
@@ -278,7 +278,7 @@ Según el esquema interno del ULN2003 @st_uln2003[Fig. 1], cada entrada tiene un
 
 Mientras la CIAA arranca y hasta que el firmware configura los pines, los GPIO del LPC4337 quedan como entradas con resistencia de pull-up interna; el fabricante lo indica para todos los GPIO después de un reset @nxp_lpc43xx[sec. 7.16]. Para que las entradas del ULN2003 no dependan de ese estado, se agregan resistencias de 10 kΩ a masa en cada una (R5 a R8); cuando el GPIO está en alto, cada una consume 3,3 V / 10 kΩ = 0,33 mA. Junto a J9 se colocan C11 (470 µF) y C12 (100 nF), porque cada bobina consume 100 mA a 5 V y en cada paso se conmutan de a dos @kiatronics_28byj48.
 
-El 28BYJ-48 es un motor *unipolar* de cuatro fases y cinco hilos: tiene dos bobinas con punto medio, unidos en el hilo común (rojo) que se conecta a 5 V, y cada extremo de bobina se lleva a masa mediante una salida del ULN2003 @kiatronics_28byj48[p. 1]. Cada bobina tiene una resistencia de 50 Ω ±7 %, de modo que a 5 V circulan unos 100 mA, valor con el que se dimensionaron C11 y C12. Las bobinas se energizan en la secuencia de la @tab:secuencia, que es la que genera el firmware: ocho estados (medio paso). En paso completo solo se usan los estados 2, 4, 6 y 8, con dos bobinas a la vez y más torque. Con una relación de reducción de 1/64 y un paso de 5,625° en el rotor @kiatronics_28byj48[p. 1], el eje de salida da una vuelta en 4096 medios pasos (2048 pasos completos); estos valores se calcularon a partir de la hoja de datos.
+El 28BYJ-48 es un motor *unipolar* de cuatro fases y cinco hilos: tiene dos bobinas con punto medio, unidos en el hilo común (rojo) que se conecta a 5 V, y cada extremo de bobina se lleva a masa mediante una salida del ULN2003 @kiatronics_28byj48[p. 1]. Cada bobina tiene una resistencia de 50 Ω ±7 %, de modo que a 5 V circulan unos 100 mA, valor con el que se dimensionaron C11 y C12. La @tab:secuencia muestra la secuencia de ocho estados (medio paso) que guarda el firmware. En el prototipo el motor funciona en paso completo, como se describe en el diseño de software: solo se usan los estados 2, 4, 6 y 8, con dos bobinas energizadas a la vez, lo que da más torque. Con una relación de reducción de 1/64 y un paso de 5,625° en el rotor @kiatronics_28byj48[p. 1], el eje de salida da una vuelta en 4096 medios pasos (2048 pasos completos); estos valores se calcularon a partir de la hoja de datos.
 
 #figure(
   table(
@@ -296,7 +296,7 @@ El 28BYJ-48 es un motor *unipolar* de cuatro fases y cinco hilos: tiene dos bobi
     [7], [0], [0], [0], [1],
     [8], [1], [0], [0], [1],
   ),
-  caption: [Secuencia de medio paso aplicada a las entradas del ULN2003 (1 = entrada en alto), tal como la genera el firmware (`motor.c`).],
+  caption: [Secuencia de medio paso de las entradas del ULN2003 (1 = entrada en alto), tal como está definida en el firmware (`motor.c`). En paso completo se usan los estados 2, 4, 6 y 8.],
 ) <tab:secuencia>
 
  #figure(
@@ -306,7 +306,7 @@ El 28BYJ-48 es un motor *unipolar* de cuatro fases y cinco hilos: tiene dos bobi
 
 === Iluminación (salida) <sec:neopixel>
 
-Para la iluminación se utiliza una tira de 22 LEDs WS2812B, que se mantendrá encendida mientras suene un tema. Cada LED tiene un controlador propio y los LEDs se conectan en cadena: la señal entra por la entrada de datos (DIN) del primero, que toma los primeros 24 bits (8 por color) y reenvía el resto por su salida al siguiente LED @worldsemi_ws2812b. Los datos viajan por un solo cable, sin señal de reloj: cada bit dura 1,25 µs y se distingue por el tiempo que la señal está en alto (0,4 µs para un 0 y 0,8 µs para un 1), y una pausa en bajo de más de 50 µs hace que todos los LEDs muestren los colores recibidos @worldsemi_ws2812b.
+Para la iluminación se utiliza una tira de 22 LEDs WS2812B, que se mantiene encendida mientras suena un tema. Cada LED tiene un controlador propio y los LEDs se conectan en cadena: la señal entra por la entrada de datos (DIN) del primero, que toma los primeros 24 bits (8 por color) y reenvía el resto por su salida al siguiente LED @worldsemi_ws2812b. Los datos viajan por un solo cable, sin señal de reloj: cada bit dura 1,25 µs y se distingue por el tiempo que la señal está en alto (0,4 µs para un 0 y 0,8 µs para un 1), y una pausa en bajo de más de 50 µs hace que todos los LEDs muestren los colores recibidos @worldsemi_ws2812b.
 
 Alimentada con 5 V, la entrada de datos de la tira necesita al menos 0,7 × 5 V = 3,5 V para reconocer un nivel alto @worldsemi_ws2812b, mientras que la CIAA entrega 3,3 V. Como se trata de una única señal, la adaptación de nivel se resuelve con un transistor MOSFET de canal N (Q1, 2N7000) y una resistencia de pull-up a 5 V:
 
@@ -324,7 +324,12 @@ Para R9 y C15 se siguió la guía de Adafruit, que recomienda una resistencia de
 
 === Botones (entrada)
 
-Para los botones, cuya función se definirá junto con el modo de configuración, se deja el conector J12 con dos entradas (GPIO4 y GPIO6) y masa. Los pulsadores se montan en el panel y cierran cada entrada a masa.
+El sistema tiene dos pulsadores, montados en el panel y conectados por cable a J12, que lleva las dos entradas y masa:
+
+- *Pausa (GPIO4):* pausa y reanuda la reproducción; en el modo configuración, retrocede una etapa o cancela.
+- *Configuración (GPIO6):* ante un disco no registrado, entra al modo configuración; dentro de él, avanza una etapa o confirma.
+
+Cada pulsador cierra su entrada a masa. No se agregan resistencias en el poncho: el firmware configura las dos entradas con la resistencia de pull-up interna del LPC4337, de modo que una pulsación se lee como nivel bajo. El antirrebote se resuelve por software (ver @tab:controles-usuario y la descripción del servicio de botones).
 
  #figure(
    image("../images/sch_botones.png", width: 35%),
@@ -366,15 +371,15 @@ No se coloca un diodo contra inversión de polaridad, para no perder tensión en
   caption: [Consumo del riel de 3,3 V.],
 ) <tab:consumo33>
 
-El consumo máximo queda por debajo de 300 mA aun si todas las cargas estuvieran sobre un mismo fusible. En el prototipo armado se midieron 3,26 V tanto en `3V3_P1` como en `3V3_P2`.
+El consumo máximo queda por debajo de 300 mA aun si todas las cargas estuvieran sobre un mismo fusible. En el prototipo armado se midieron 3,26 V tanto en `3V3_P1` como en `3V3_P2` (ver @tab:mediciones-electricas).
 
 === Riel de 5 V <sec:riel5>
 
 El consumo del amplificador se estima a partir de su potencia máxima de salida y su eficiencia, de 83 % según el fabricante @diodes_pam8403:
 
-$ I_"PAM" = (2 dot P_"out") / (eta dot V_"DD") = (2 dot 3.2 "W") / (0.83 dot 5 "V") approx 1.54 "A" $
+$ I_"PAM" = (2 dot P_"out") / (eta dot V_"DD") = (2 dot 3","2 "W") / (0","83 dot 5 "V") approx 1","54 "A" $
 
-Este valor corresponde a ambos canales a potencia máxima en forma continua, que es el peor caso. En la tira de LEDs, cada LED consume hasta 60 mA en blanco a brillo máximo @worldsemi_ws2812b, es decir 22 × 60 mA ≈ 1,32 A; como su uso es de iluminación ambiente, el brillo se limitará por firmware.
+Este valor corresponde a ambos canales a potencia máxima en forma continua, que es el peor caso. En la tira de LEDs, cada LED consume hasta 60 mA en blanco a brillo máximo @worldsemi_ws2812b, es decir 22 × 60 mA ≈ 1,32 A; como su uso es de iluminación ambiente, el brillo se limita por firmware (constante `EFECTOS_BRILLO`).
 
 #figure(
   table(
@@ -393,7 +398,7 @@ Este valor corresponde a ambos canales a potencia máxima en forma continua, que
   caption: [Consumo del riel de 5 V en el peor caso.],
 ) <tab:consumo5>
 
-El peor caso, con todas las cargas al máximo a la vez, queda por debajo de los 3 A del cargador; además, el potenciómetro del amplificador se usa como tope de volumen. El criterio es que la tensión en la entrada del poncho, con el sistema a volumen alto, no baje de unos 4,6 V, porque la CIAA pierde unos 0,3 V en el diodo de su entrada P4 y su regulador necesita alrededor de 1 V de margen para entregar 3,3 V. En el prototipo armado se midió el riel de 5 V: 4,73 a 4,74 V con el sistema apagado y 4,70 V con el sistema funcionando, por encima de ese criterio, con una caída de unos 0,03 V al conectar la carga.
+El peor caso, con todas las cargas al máximo a la vez, queda por debajo de los 3 A del cargador; además, el potenciómetro del amplificador se usa como tope de volumen. El criterio es que la tensión en la entrada del poncho, con el sistema a volumen alto, no baje de unos 4,6 V, porque la CIAA pierde unos 0,3 V en el diodo de su entrada P4 y su regulador necesita alrededor de 1 V de margen para entregar 3,3 V. En el prototipo armado se midió el riel de 5 V: 4,73 a 4,74 V con el sistema en reposo (sin reproducción) y 4,70 V con el sistema funcionando, por encima de ese criterio, con una caída de unos 0,03 V al conectar la carga (ver @tab:mediciones-electricas).
 
 == Diseño del PCB <sec:pcb>
 
@@ -462,7 +467,7 @@ Como la placa es de una sola capa, no se hace serigrafía del lado de los compon
 El esquemático pasa el verificador de reglas eléctricas (ERC) sin errores, y el PCB pasa el DRC sin errores y sin conexiones pendientes. Antes de fabricar la placa se imprimió la capa de cobre en escala 1:1 para comprobar sobre papel que los componentes reales y la EDU-CIAA coincidieran con los pads. La versión que se fabricó es la última guardada del archivo de KiCad, que es la que está en el repositorio.
 
  #figure(
-   image("../images/pcb_bottom.png", width: 57%),
+   image("../images/pcb_bottom.png", width: 48%),
    caption: [Capa de cobre del PCB (vista desde el lado de los componentes).],
  ) <fig:pcb-cobre>
 

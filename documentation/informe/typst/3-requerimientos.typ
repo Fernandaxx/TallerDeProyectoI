@@ -8,7 +8,7 @@
 + Debe incorporar un lector MFRC522 para identificar etiquetas RFID/NFC mediante comunicación SPI.
 + Debe incorporar un módulo DFPlayer Mini para reproducir archivos de audio almacenados en una tarjeta microSD y comunicarse con la EDU-CIAA mediante UART.
 + Debe incorporar un amplificador PAM8403 y dos parlantes compatibles para la reproducción del audio.
-+ Debe incorporar una pantalla OLED comunicada mediante I²C para mostrar información del sistema.
++ Debe incorporar una pantalla OLED comunicada mediante I2C para mostrar información del sistema.
 + Debe incorporar un potenciómetro deslizante, leído por el conversor analógico-digital de la EDU-CIAA-NXP, para el control de volumen.
 + El sistema debe contar con una alimentación de 5 V y disponer de los niveles de tensión necesarios para los módulos que trabajen a 3,3 V, manteniendo una masa común.
 + Los módulos externos deben integrarse mediante una placa tipo poncho (PCB) compatible con los conectores de expansión de la EDU-CIAA-NXP.
@@ -16,9 +16,9 @@
 
 === Secundarios
 #[
-#set enum(numbering: "10.")
+#set enum(start: 10)
 + Podrá incorporarse una tira o arreglo de LEDs RGB direccionables tipo NeoPixel (WS2812B), controlados por la EDU-CIAA-NXP, para mostrar efectos preprogramados según la canción en reproducción.
-+ Podrá incorporarse una memoria EEPROM externa comunicada mediante I²C para almacenar las asociaciones entre etiquetas y canciones.
++ Podrá incorporarse una memoria EEPROM externa comunicada mediante I2C para almacenar las asociaciones entre etiquetas y canciones.
 + La placa de conexión deberá prever las conexiones necesarias para incorporar los módulos secundarios sin requerir un rediseño completo.
 ]
 
@@ -36,7 +36,7 @@
 
 === Secundarios
 #[
-#set enum(numbering: "10.")
+#set enum(start: 9)
 + El sistema podrá controlar secuencias luminosas preprogramadas en los LEDs NeoPixel en función de la canción en reproducción.
 + Podrá incorporarse un modo de configuración que permita asociar una etiqueta RFID/NFC a una canción sin modificar el código del programa.
 + Las asociaciones realizadas podrán almacenarse en una memoria EEPROM para conservarse después de apagar o reiniciar el sistema.

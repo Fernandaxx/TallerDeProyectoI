@@ -1,6 +1,6 @@
 = Diseño de software
 
-El firmware del sistema se desarrolló en lenguaje C sobre la plataforma EDU-CIAA-NXP, utilizando la biblioteca sAPI del entorno firmware_v3 @pernia_sapi @pernia_firmware_v3,  que proporciona una interfaz de acceso a los periféricos del microcontrolador LPC4337, entre ellos GPIO, SPI, I²C, UART, ADC y la base de tiempo del sistema.
+El firmware del sistema se desarrolló en lenguaje C sobre la plataforma EDU-CIAA-NXP, utilizando la biblioteca sAPI del entorno firmware_v3 @pernia_sapi @pernia_firmware_v3,  que proporciona una interfaz de acceso a los periféricos del microcontrolador LPC4337, entre ellos GPIO, SPI, I2C, UART, ADC y la base de tiempo del sistema.
 
 El diseño se realizó mediante una arquitectura modular y jerárquica, separando el acceso a los periféricos, los servicios de alto nivel y la lógica de funcionamiento general. Esta organización permitió desarrollar y ensayar individualmente los distintos módulos antes de realizar su integración en el firmware definitivo.
 
@@ -13,11 +13,17 @@ Para la ejecución de las tareas se adoptó un esquema de planificación coopera
 El firmware se organiza en cuatro capas (@fig:arquitectura). La aplicación coordina los servicios y estos utilizan los drivers para acceder a los periféricos. El control de volumen y los botones acceden directamente al ADC y a los GPIO de la sAPI, respectivamente. Esta separación concentra los protocolos de comunicación en los drivers y la lógica de funcionamiento en los servicios y la MEF.
 
 #figure(
-  image("../images/arquitectura_firmaware.svg", width: 50%),
+  image("../images/arquitectura_firmaware.svg", width: 45%),
   caption: [Arquitectura del firmware.],
 ) <fig:arquitectura>
 
-- *sAPI:* proporciona las funciones necesarias para configurar y utilizar los periféricos de la EDU-CIAA-NXP, incluyendo las interfaces de comunicación, las entradas y salidas digitales, el conversor analógico-digital y la base de tiempo. - *Drivers:* un módulo por periférico (`oled`, `eeprom`, `rc522`, `neopixel`, `motor` y `dfplayer`), que encapsula su protocolo y sus particularidades. - *Servicios:* implementan las funcionalidades de alto nivel del sistema utilizando los drivers y, cuando corresponde, accediendo directamente a los periféricos mediante la sAPI. Esta capa está constituida por los módulos `display`, `biblioteca`, `rfid`, `efectos`, `reproductor`, `volumen`, `botones` y `configuracion`. - *Aplicación:* `main.c`, que inicializa el sistema y ejecuta el bucle principal, y `mef.c`, la máquina de estados que coordina los servicios.
+- *sAPI:* proporciona las funciones necesarias para configurar y utilizar los periféricos de la EDU-CIAA-NXP, incluyendo las interfaces de comunicación, las entradas y salidas digitales, el conversor analógico-digital y la base de tiempo. 
+
+- *Drivers:* un módulo por periférico (`oled`, `eeprom`, `rc522`, `neopixel`, `motor` y `dfplayer`), que encapsula su protocolo y sus particularidades. 
+
+- *Servicios:* implementan las funcionalidades de alto nivel del sistema utilizando los drivers y, cuando corresponde, accediendo directamente a los periféricos mediante la sAPI. Esta capa está constituida por los módulos `display`, `biblioteca`, `rfid`, `efectos`, `reproductor`, `volumen`, `botones` y `configuracion`. 
+
+- *Aplicación:* `main.c`, que inicializa el sistema y ejecuta el bucle principal, y `mef.c`, la máquina de estados que coordina los servicios.
 
 
 === Planificación y temporización
@@ -89,7 +95,7 @@ En la @tab:tareas-firmware se resumen las tareas del sistema, sus períodos nomi
 
 [*Memoria EEPROM:* las operaciones de escritura incluyen una espera de 6 ms por cada tramo escrito, además del tiempo de comunicación por I2C. Estas operaciones se realizan durante la carga inicial de la biblioteca y al confirmar una nueva asociación.],
 
-[*Motor paso a paso:* e estableció un período de 2 ms entre pasos, obteniéndose una frecuencia de $f_p = 1 / T_p = 1 / (2 dot 10^(-3)) = 500 "pasos/s"$. Para poder respetar este período, la tarea de control del motor se ejecuta desde la interrupción de SysTick, evitando que las demás tareas del lazo principal puedan retrasar su ejecución.], )
+[*Motor paso a paso:* se estableció un período de 2 ms entre pasos, obteniéndose una frecuencia de $f_p = 1 / T_p = 1 / (2 dot 10^(-3)) = 500 "pasos/s"$. Para poder respetar este período, la tarea de control del motor se ejecuta desde la interrupción de SysTick, evitando que las demás tareas del lazo principal puedan retrasar su ejecución.], )
 
 Como la sincronización utiliza un flag, las activaciones que ocurren mientras esta permanece activa no se acumulan. Por ello, ante operaciones bloqueantes, los períodos efectivos de las tareas pueden superar los valores nominales establecidos.
 
@@ -158,7 +164,7 @@ El driver proporciona las funciones `neopixelMostrar`, para asignar un mismo col
 
 Gestiona la secuencia de excitación de las bobinas del motor paso a paso 28BYJ-48. Configura cuatro salidas GPIO y utiliza el modo de paso completo (_full-step_), manteniendo dos bobinas energizadas en cada posición de la secuencia.
 
-La función `motorPaso` avanza una posición de la secuencia en el sentido de giro establecido. El servicio `efectos` controla su ejecución periódica desde la interrupción de SysTick, para alcanzar un período de 2ms, se ejecuta cada 2 ticks de la interrupción. La dirección de giro se establece mediante `motorGiro`, y la función `motorDetener` desactiva las bobinas para reducir el consumo de corriente.
+La función `motorPaso` avanza una posición de la secuencia en el sentido de giro establecido. El servicio `efectos` controla su ejecución periódica desde la interrupción de SysTick, para alcanzar un período de 2 ms, se ejecuta cada 2 ticks de la interrupción. La dirección de giro se establece mediante `motorGiro`, y la función `motorDetener` desactiva las bobinas para reducir el consumo de corriente.
 
 ==== dfplayer
 
@@ -215,11 +221,11 @@ Administra la tabla que asocia cada disco con sus datos. Cada registro contiene 
 
 Un registro vacío se reconoce porque su primer byte vale `0xFF`. Esta marca permite realizar las siguientes operaciones sin reservar espacio para una cabecera:
 
-- *Carga inicial:* al arrancar, `bibliotecaInit` leeel primer byte de la tabla. Si es distinto de `0xFF`,la tabla ya fue cargada y no se modifica; en casocontrario, escribe los discos iniciales, definidoscomo una constante en memoria de programa. Una opciónde compilación permite forzar el borrado y la recargade la tabla.
+- *Carga inicial:* al arrancar, `bibliotecaInit` lee el primer byte de la tabla. Si es distinto de `0xFF`, la tabla ya fue cargada y no se modifica; en caso contrario, escribe los discos iniciales, definidos como una constante en memoria de programa. Una opción de compilación permite forzar el borrado y la recarga de la tabla.
 
-- *Búsqueda:* `bibliotecaBuscar` recibe el UID leídopor el lector RFID y recorre los registros en orden,leyendo únicamente el UID de cada uno hasta encontraruna coincidencia o alcanzar un registro vacío.Si encuentra el disco, lee el registro completo,asegura la terminación de las cadenas de texto ydevuelve su índice; en caso contrario, devuelve -1.
+- *Búsqueda:* `bibliotecaBuscar` recibe el UID leído por el lector RFID y recorre los registros en orden, leyendo únicamente el UID de cada uno hasta encontrar una coincidencia o alcanzar un registro vacío. Si encuentra el disco, lee el registro completo, asegura la terminación de las cadenas de texto y devuelve su índice; en caso contrario, devuelve -1.
 
-- *Almacenamiento:* `bibliotecaGuardar` recorre la tablahasta encontrar un registro con el mismo UID o unaposición vacía. En el primer caso actualiza los datosexistentes y, en el segundo, incorpora un nuevo disco.Si la tabla está completa o se produce un error decomunicación, informa que la operación no fue exitosa.
+- *Almacenamiento:* `bibliotecaGuardar` recorre la tabla hasta encontrar un registro con el mismo UID o una posición vacía. En el primer caso actualiza los datos existentes y, en el segundo, incorpora un nuevo disco. Si la tabla está completa o se produce un error de comunicación, informa que la operación no fue exitosa.
 
 Los UID de 4 bytes se completan con ceros hasta alcanzar los 7 bytes del campo reservado para el identificador. La búsqueda lineal resulta adecuada para la cantidad de discos prevista y permite mantener una estructura de almacenamiento simple.
 
