@@ -316,7 +316,6 @@ en el gabinete del tocadiscos.
 
 
 En el @ap:videos-demostrativos se incluyen videos
-del funcionamiento integral del sistema y de los
-efectos luminosos implementados.
+del funcionamiento integral del sistema tanto con un disco conocido como uno desconocido.
 
 #pagebreak()
