@@ -405,8 +405,9 @@ En la @fig:pantallas-mef se presentan las interfaces gráficas correspondientes 
       grid.cell(x: 0, y: 0, colspan: 2, pantalla("../images/oled_inicio.png", [(a) Inicio.])),
       grid.cell(x: 2, y: 0, colspan: 2, pantalla("../images/oled_espera.png", [(b) Espera.])),
       grid.cell(x: 4, y: 0, colspan: 2, pantalla("../images/oled_reproduciendo.png", [(c) Reproduciendo.])),
-      grid.cell(x: 1, y: 1, colspan: 2, pantalla("../images/oled_fin_pista.png", [(d) Fin de pista.])),
-      grid.cell(x: 3, y: 1, colspan: 2, pantalla("../images/oled_no_registrado.png", [(e) Disco no registrado.])),
+      grid.cell(x: 0, y: 1, colspan: 2, pantalla("../images/oled_pausa.jpeg", [(d) Fin de pista.])),
+      grid.cell(x: 2, y: 1, colspan: 2, pantalla("../images/oled_fin_pista.png", [(d) Fin de pista.])),
+      grid.cell(x: 4, y: 1, colspan: 2, pantalla("../images/oled_no_registrado.png", [(e) Disco no registrado.])),
     )
   },
   kind: image,
