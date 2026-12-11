@@ -1,4 +1,4 @@
-= Objetivo
+= Objetivo <sec:objetivos>
 
 == Objetivo general
 
